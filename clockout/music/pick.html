@@ -41,6 +41,11 @@
     ['beat-b1', 'B · 박수 + 킥 128', '59d120ef-9dc9-40ec-8bcc-c784b68fdcce'], ['beat-b2', 'B · 박수 + 킥 128 (2)', '85de0b67-e521-417b-8513-72f063a7057c'],
     ['beat-c1', 'C · 브레이크비트 120', 'fc208266-4924-41ed-8b7c-477d4aff8c64'], ['beat-c2', 'C · 브레이크비트 120 (2)', '9600f7b6-305c-4d2a-93b0-8171cb424a2e'],
   ];
+  const FAST = [
+    ['fast-a1', 'A · 빠른 덥스텝 150', '775c1ed3-aa15-4ce9-acda-889798c29106'], ['fast-a2', 'A · 빠른 덥스텝 150 (2)', '5ca3167f-a5cd-4e1f-b575-f183b092b161'],
+    ['fast-b1', 'B · 드럼 앤 베이스 174', '1da9cf5e-8673-4978-8ae7-3495e6a184e4'], ['fast-b2', 'B · 드럼 앤 베이스 174 (2)', '263e6f95-b6fc-4ac1-b56c-4f0ba473506b'],
+    ['fast-c1', 'C · 일렉트로 + 덥스텝 베이스 140', 'ddaccf12-0043-4020-984d-6a61d98e7347'], ['fast-c2', 'C · 일렉트로 + 덥스텝 베이스 140 (2)', '374b6720-892c-4279-b145-0359283c882d'],
+  ];
   const NEW_FILES = [];   // 올라온 새 곡 파일 이름(예: 'beat-a1.m4a')
   const list = document.getElementById('list'), KEY = 'clockout-pick';
   let keep = {}; try { keep = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
@@ -58,6 +63,8 @@
     if (src) { const a = document.createElement('audio'); a.controls = true; a.preload = 'none'; a.src = src; a.onplay = () => document.querySelectorAll('audio').forEach(o => { if (o !== a) o.pause(); }); d.append(a); }
     list.append(d);
   };
+  group('빠른 구간 곡 (덥스텝풍)', '2026-11-30에 만든 곡이에요. Suno에서 열려요(Suno 로그인 필요).');
+  for (const [id, name, sid] of FAST) song(id, name, '', 'https://suno.com/song/' + sid);
   group('새 구간 곡 (비트 강조)', NEW_FILES.length ? '2026-11-29에 만든 곡이에요.' : '파일을 아직 올리지 못해 Suno에서 열려요(Suno 로그인 필요).');
   for (const [id, name, sid] of NEW) { const f = NEW_FILES.find(x => x.startsWith(id)); song(id, name, f || '', f ? '' : 'https://suno.com/song/' + sid); }
   fetch('list.json').then(r => r.json()).then(j => {

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>칼퇴 러쉬 곡 고르기</title>
+<style>
+  :root { --bg: #14161a; --card: #1e2127; --line: #2c3038; --ink: #eef0f3; --sub: #9aa1ad; --on: #4f8cff; }
+  @media (prefers-color-scheme: light) { :root { --bg: #f5f6f8; --card: #fff; --line: #e1e4ea; --ink: #16181d; --sub: #5d6470; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px 16px 96px; background: var(--bg); color: var(--ink); font: 16px/1.5 -apple-system, "Apple SD Gothic Neo", sans-serif; word-break: keep-all; }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 8px 0 4px; } h2 { font-size: 17px; margin: 28px 0 4px; }
+  p { color: var(--sub); margin: 0 0 12px; font-size: 15px; }
+  .song { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .song.keep { border-color: var(--on); }
+  .row { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+  .row label { display: flex; align-items: center; gap: 10px; flex: 1; min-height: 44px; font-weight: 600; cursor: pointer; }
+  .row small { color: var(--sub); font-weight: 400; }
+  input[type=checkbox] { width: 24px; height: 24px; accent-color: var(--on); }
+  audio { width: 100%; height: 44px; margin-top: 6px; }
+  a.btn, button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
+  .bar div { max-width: 640px; margin: 0 auto; display: flex; gap: 12px; align-items: center; }
+  .bar span { flex: 1; color: var(--sub); font-size: 15px; }
+  .bar button { background: var(--on); border-color: var(--on); color: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>칼퇴 러쉬 곡 고르기</h1>
+  <p>남길 곡에 표시하고 아래 "고른 곡 복사"를 누른 뒤 붙여 넣어 주세요. 폰 스피커로 들어 보는 것이 가장 정확해요.</p>
+  <div id="list"></div>
+</main>
+<div class="bar"><div><span id="count"></span><button id="copy">고른 곡 복사</button></div></div>
+<script>
+  // 새 구간 곡(파일이 아직 없으면 Suno 링크로 연다). 파일을 올리면 file을 채운다
+  const NEW = [
+    ['beat-a1', 'A · 스네어 + 하이햇 126', '6687a998-4695-4e22-aee6-c0457ec9826c'], ['beat-a2', 'A · 스네어 + 하이햇 126 (2)', '8b525232-dcfc-4313-ba49-5daf5ea63dbf'],
+    ['beat-b1', 'B · 박수 + 킥 128', '59d120ef-9dc9-40ec-8bcc-c784b68fdcce'], ['beat-b2', 'B · 박수 + 킥 128 (2)', '85de0b67-e521-417b-8513-72f063a7057c'],
+    ['beat-c1', 'C · 브레이크비트 120', 'fc208266-4924-41ed-8b7c-477d4aff8c64'], ['beat-c2', 'C · 브레이크비트 120 (2)', '9600f7b6-305c-4d2a-93b0-8171cb424a2e'],
+  ];
+  const NEW_FILES = [];   // 올라온 새 곡 파일 이름(예: 'beat-a1.m4a')
+  const list = document.getElementById('list'), KEY = 'clockout-pick';
+  let keep = {}; try { keep = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(keep)); } catch {} count(); };
+  const count = () => { document.getElementById('count').textContent = '고른 곡 ' + Object.values(keep).filter(Boolean).length + '개'; };
+  const group = (title, note) => { const h = document.createElement('h2'); h.textContent = title; const p = document.createElement('p'); p.textContent = note; list.append(h, p); };
+  const song = (id, name, src, link) => {
+    const d = document.createElement('div'); d.className = 'song' + (keep[id] ? ' keep' : '');
+    const row = document.createElement('div'); row.className = 'row';
+    const lab = document.createElement('label'), cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!keep[id];
+    cb.onchange = () => { keep[id] = cb.checked; d.classList.toggle('keep', cb.checked); save(); };
+    const t = document.createElement('span'); t.innerHTML = name + ' <small>' + id + '</small>'; lab.append(cb, t); row.append(lab);
+    if (link) { const a = document.createElement('a'); a.className = 'btn'; a.href = link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Suno에서 듣기'; row.append(a); }
+    d.append(row);
+    if (src) { const a = document.createElement('audio'); a.controls = true; a.preload = 'none'; a.src = src; a.onplay = () => document.querySelectorAll('audio').forEach(o => { if (o !== a) o.pause(); }); d.append(a); }
+    list.append(d);
+  };
+  group('새 구간 곡 (비트 강조)', NEW_FILES.length ? '2026-11-29에 만든 곡이에요.' : '파일을 아직 올리지 못해 Suno에서 열려요(Suno 로그인 필요).');
+  for (const [id, name, sid] of NEW) { const f = NEW_FILES.find(x => x.startsWith(id)); song(id, name, f || '', f ? '' : 'https://suno.com/song/' + sid); }
+  fetch('list.json').then(r => r.json()).then(j => {
+    group('지금 게임의 구간 곡', '게임에서 달릴 때 나오는 8곡이에요.'); j.run.forEach(f => song(f.replace(/\..*/, ''), '구간', f));
+    group('지금 게임의 로비 곡', '로비에서 나오는 6곡이에요.'); j.lobby.forEach(f => song(f.replace(/\..*/, ''), '로비', f));
+  }).catch(() => group('지금 게임의 곡', '목록을 불러오지 못했어요. 새로 고쳐 주세요.'));
+  count();
+  document.getElementById('copy').onclick = async e => { const s = '남길 곡: ' + (Object.keys(keep).filter(k => keep[k]).join(', ') || '없음'); try { await navigator.clipboard.writeText(s); e.target.textContent = '복사했어요'; } catch { prompt('아래 글을 복사해 주세요', s); } setTimeout(() => { e.target.textContent = '고른 곡 복사'; }, 1500); };
+</script>
+</body>
+</html>

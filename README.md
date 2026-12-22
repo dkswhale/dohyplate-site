@@ -13,6 +13,7 @@
 | 픽셀 벨트 특정상거래법 표기(일본) | 없음 | 없음 | `/pixel-belt/legal/ja/` | 없음 |
 | 칼퇴 러쉬 개인정보처리방침 | `/clockout/privacy/` | 없음 | 없음 | 없음 |
 | 칼퇴 러쉬 이용약관 | `/clockout/terms/` | 없음 | 없음 | 없음 |
+| Napdex 개인정보처리방침 | `/napdex/privacy/` | 없음 | 없음 | 없음 |
 | 고객 문의 | `/support/` | `/en/support/` | 없음 | 없음 |
 
 머리글과 바닥글은 페이지마다 같은 HTML이 들어 있다. 고칠 때 8개 파일을 모두 고친다.

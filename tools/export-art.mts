@@ -1,5 +1,5 @@
 // 픽셀 벨트 게임 데이터로 사이트의 art.json을 만든다. 게임 그림·주민·팔레트가 바뀌면 다시 실행한다.
-// 실행: pixel-belt 저장소에서 `npx tsx ../dohyplate-site/tools/export-art.mts ../dohyplate-site/art.json`
+// 실행: pixel-belt 저장소에서 `npx tsx ../../dohyplate-site/tools/export-art.mts ../../dohyplate-site/art.json`
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 const pb = resolve(process.cwd(), 'src/data');

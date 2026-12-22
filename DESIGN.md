@@ -41,7 +41,7 @@ Pretendard Variable(jsDelivr 동적 서브셋 CSS). 제목 800, 본문 400. 픽�
 - `img/pixelbelt-play.mp4`: pixel-belt 웹 대상 개발 서버에서 1장 4레벨을 연다. Playwright 가상 시계(`page.clock`)로 1/24초씩 진행하며 2배 화면을 찍고, 0.42초마다 대기열을 누른다. 24fps, 폭 600px, H.264 crf 30. 화면 기록(CDP screencast)과 page 영상은 1배 해상도라 쓰지 않는다.
 - 공유 미리보기·아이콘·404 벨티: `tools/make-images.mjs`(README 참고). 게임 그림이나 회사 문구가 바뀌면 다시 만든다.
 
-- `art.json`: pixel-belt 저장소에서 `npx tsx ../dohyplate-site/tools/export-art.mts ../dohyplate-site/art.json`을 실행한다. 장면 그림 목록은 그 파일의 `PICK`에 있다.
+- `art.json`: pixel-belt 저장소에서 `npx tsx ../../dohyplate-site/tools/export-art.mts ../../dohyplate-site/art.json`을 실행한다. 장면 그림 목록은 그 파일의 `PICK`에 있다.
 - `img/clockout-run.mp4`, `img/clockout-run.webp`(정지 화면): 첫 화면 퇴근 탈출 달리기. keyboard-escape 16판 시험판 복사본에서 카메라를 낮추고(높이 1.5, 뒤 2.4), `#app` 최대 폭을 풀어 가로 1100×880으로 그린 뒤, 쉬는 곳 2에서 앞으로 달리게 하고 화면 기록(CDP screencast)으로 약 4초를 찍는다. 앞 표지판 구간을 잘라 3.25초, 960×768 H.264(crf 27)로 만든다. 움직임 줄이기면 `site.js`가 첫 장면에 멈춘다.
 - `img/clockout-path.webp`: keyboard-escape 16판 시험판에서 `window.__3d.spawn(2)`로 쉬는 곳 2에 간 뒤, HUD를 숨기고 캔버스 위쪽 41%(키보드 길과 노을)를 2배 해상도로 찍는다. `img/clockout-icon.png`는 그 저장소 `docs/spike/assets/logo-600.png`다.
 - `img/*.webp`: pixel-belt에서 `SHOT_CHANNEL=chrome npm run shot`을 실행한다. `screenshots/`의 `play-dressed`, `map-chapter`, `gallery`를 폭 600px WebP(품질 80)로 바꾼다: `cwebp -q 80 -resize 600 0 <원본> -o img/<이름>.webp`. 표시 폭 × 화면 배율(최대 196px × 3)보다 크면 된다.

@@ -1,5 +1,5 @@
 // 공유 미리보기 그림과 아이콘을 만든다. 사이트 폴더에서 `python3 -m http.server 8000`을 켠 뒤,
-// pixel-belt 저장소에서 실행: `node ../dohyplate-site/tools/make-images.mjs` (pixel-belt의 playwright를 쓴다)
+// pixel-belt 저장소에서 실행: `node ../../dohyplate-site/tools/make-images.mjs` (pixel-belt의 playwright를 쓴다)
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const require = createRequire(process.cwd() + '/');

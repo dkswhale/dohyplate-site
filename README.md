@@ -15,7 +15,7 @@
 | 칼퇴 러쉬 이용약관 | `/clockout/terms/` | 없음 | 없음 | 없음 |
 | 고객 문의 | `/support/` | `/en/support/` | 없음 | 없음 |
 
-머리글과 바닥글은 페이지마다 같은 HTML이 들어 있다. 고칠 때 8개 파일을 모두 고친다.
+머리글과 바닥글은 페이지마다 같은 HTML이 들어 있다. 고칠 때 공통 머리글·바닥글이 들어 있는 페이지를 모두 고친다.
 
 일본어·번체 페이지 3개는 영어 머리글·바닥글을 쓴다(일본어·번체 회사 소개와 문의 페이지가 없다). `<body style="word-break:normal">`로 한국어용 줄바꿈 규칙을 끈다. 방침을 고치면 4개 언어판을 같이 고친다. 한국어판이 원본이다.
 
@@ -29,7 +29,7 @@
 | `404.html` | 없는 주소로 오면 GitHub Pages가 보여 주는 페이지(한·영 함께) |
 | `tools/og.html`, `tools/make-images.mjs` | 공유 미리보기 그림(`img/og.jpg`, `img/og-pixel-belt.jpg`), 홈 화면 아이콘, 404 벨티 그림을 만든다. 로컬 서버를 켜고 pixel-belt 저장소에서 `node ../../dohyplate-site/tools/make-images.mjs` |
 | `tools/make-en.py` | 한국어 회사 소개·픽셀 벨트 페이지로 영어 페이지를 만든다. 한국어를 고친 뒤 `python3 tools/make-en.py`. 문의·방침 영어판은 손으로 고친다 |
-| `img/` | 픽셀 벨트 아이콘과 게임 화면 3장(WebP), 퇴근 탈출 아이콘·키보드 길 화면·달리기 영상(MP4, 2026-11-04) |
+| `img/` | 픽셀 벨트 아이콘과 게임 화면 3장(WebP), 칼퇴 러쉬 아이콘·키보드 길 화면·달리기 영상(MP4, 2026-12-26) |
 | `PRODUCT.md` | 사이트의 사실과 제약(방문자, 회사 정보, 쓰지 않을 것). 디자인 작업 전에 읽는다 |
 | `DESIGN.md` | 디자인 규칙(색, 글꼴, 부품, 그림 다시 만들기) |
 | `_config.yml` | GitHub Pages가 README·PRODUCT·DESIGN·tools를 웹페이지로 내보내지 않게 한다 |

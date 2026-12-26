@@ -8,7 +8,7 @@
 2. 그림은 우리 게임 것만 쓴다. 장면·주민·벨티는 게임 데이터(`art.json`)로 그리고, 화면 사진은 최신 게임에서 찍는다. 다른 회사 그림이나 일반 아이콘을 쓰지 않는다.
 3. 휴대폰에서 먼저 확인한다(폭 360px, 390px).
 4. 문구는 사실만 쓴다. 슬로건·어필 문장을 쓰지 않는다(2026-11-04 사용자 지적). 레퍼런스 중 Dream Games·Snowman은 문구가 없고, Supercell·Draknek은 만든 게임을 말하는 한 줄뿐이다.
-5. 회사 사이트다. 메인은 게임 2개(픽셀 벨트, 퇴근 탈출)를 같은 무게로 보여 준다(2026-11-04 사용자 지적).
+5. 회사 사이트다. 메인은 게임 2개(픽셀 벨트, 칼퇴 러쉬)를 같은 무게로 보여 준다(2026-11-04 사용자 지적).
 
 ## 색 (게임 화면과 같다)
 
@@ -42,8 +42,7 @@ Pretendard Variable(jsDelivr 동적 서브셋 CSS). 제목 800, 본문 400. 픽�
 - 공유 미리보기·아이콘·404 벨티: `tools/make-images.mjs`(README 참고). 게임 그림이나 회사 문구가 바뀌면 다시 만든다.
 
 - `art.json`: pixel-belt 저장소에서 `npx tsx ../../dohyplate-site/tools/export-art.mts ../../dohyplate-site/art.json`을 실행한다. 장면 그림 목록은 그 파일의 `PICK`에 있다.
-- `img/clockout-run.mp4`, `img/clockout-run.webp`(정지 화면): 첫 화면 퇴근 탈출 달리기. keyboard-escape 16판 시험판 복사본에서 카메라를 낮추고(높이 1.5, 뒤 2.4), `#app` 최대 폭을 풀어 가로 1100×880으로 그린 뒤, 쉬는 곳 2에서 앞으로 달리게 하고 화면 기록(CDP screencast)으로 약 4초를 찍는다. 앞 표지판 구간을 잘라 3.25초, 960×768 H.264(crf 27)로 만든다. 움직임 줄이기면 `site.js`가 첫 장면에 멈춘다.
-- `img/clockout-path.webp`: keyboard-escape 16판 시험판에서 `window.__3d.spawn(2)`로 쉬는 곳 2에 간 뒤, HUD를 숨기고 캔버스 위쪽 41%(키보드 길과 노을)를 2배 해상도로 찍는다. `img/clockout-icon.png`는 그 저장소 `docs/spike/assets/logo-600.png`다.
+- 칼퇴 러쉬 자료는 keyboard-escape의 `docs/launch/`에 있다. `store/play-icon.png`를 252px WebP로 만든다. `experiments/solo.mp4`는 자막과 게임 외곽을 제외한 가운데 아래 720×576 영역을 쓴다. 3~8초를 480×384, 24fps, H.264 무음으로 내보낸다. 첫 장면과 구간 사진은 원본의 90번과 71번 프레임이다(첫 프레임은 0번).
 - `img/*.webp`: pixel-belt에서 `SHOT_CHANNEL=chrome npm run shot`을 실행한다. `screenshots/`의 `play-dressed`, `map-chapter`, `gallery`를 폭 600px WebP(품질 80)로 바꾼다: `cwebp -q 80 -resize 600 0 <원본> -o img/<이름>.webp`. 표시 폭 × 화면 배율(최대 196px × 3)보다 크면 된다.
 
 ## 개선 기록 (2026-11-04, 회차마다 안 3개 → 검증 → 추천안 적용)

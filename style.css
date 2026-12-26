@@ -139,7 +139,11 @@ p, ul, ol { margin: 0; }
 .band-ke{background:linear-gradient(100deg,#2f335f 0%,#3b3f78 56%,#b8606a 82%,#f08a5d 100%);color:#fff} /* 글이 있는 왼쪽은 어둡게(흰 글자 대비 7 이상), 노을은 키보드 쪽에만 */
 .band-ke .sub,.band-ke p{color:#fff3e6}
 .band-ke .kicker{color:#ffd9a8}
-.band-ke .chips li{background:rgba(255,255,255,.18);color:#fff}
+.band-ke .actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.band-ke .btn { padding-inline: 6px; }
+@media (max-width: 429px) {
+  .band-ke .actions { grid-template-columns: 1fr; }
+}
 .ke-shot{position:relative;margin:0;justify-self:center;width:min(100%,460px);border-radius:26px;overflow:hidden;box-shadow:0 24px 48px -20px rgba(20,18,40,.6);border:6px solid #2b2440}
 .ke-shot img{display:block;width:100%;height:auto}
 .ke-shot figcaption{position:absolute;left:12px;top:12px;font-size:13px;font-weight:700;color:#2a2233;background:rgba(255,255,255,.92);padding:3px 10px;border-radius:999px}
@@ -213,11 +217,15 @@ tr:last-child th, tr:last-child td { border-bottom: 0; }
   }
 @media (max-width: 480px) {
   .nav { gap: 0; font-size: 14px; }
-  .nav a { padding: 8px 7px; }
+  .nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 8px 7px; }
   .nav a[lang] { margin-left: 4px; padding: 5px 10px; }
   .brand { letter-spacing: 0.04em; font-size: 15px; gap: 8px; }
   .phone { width: 27vw; border-width: 4px; border-radius: 18px; }
   .scene-cap { display: none; }
+}
+@media (max-width: 389px) {
+  .head .brand { min-width: 44px; min-height: 44px; justify-content: center; }
+  .head .brand span { display: none; }
 }
 
 /* 스크롤 등장: 스크립트가 켜졌을 때(html.js)만 숨겼다가 화면에 들어오면 나타난다. 스크립트가 없으면 처음부터 다 보인다.
@@ -281,7 +289,7 @@ html { scroll-padding-top: 72px; }
 
 /* 픽셀 벨트 띠: 가운데 휴대폰은 실제 플레이 영상, 벨티가 띠 위 경계에 걸터앉는다(Devsisters 방식, 우리 그림) */
 .phone video { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-.band-pb { position: relative; }
+.band-pb { position: relative; overflow-x: clip; }
 .phones .phone:nth-child(2) { overflow: visible; }
 .phones .phone:nth-child(2) video { border-radius: 20px; }
 .phone .band-belty { object-fit: contain; position: absolute; top: 0; left: 50%; width: 72px; height: 72px; image-rendering: pixelated; translate: -50% -78%; z-index: 2; animation: belty 2.6s ease-in-out infinite; pointer-events: none; }

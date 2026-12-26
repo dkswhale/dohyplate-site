@@ -38,7 +38,7 @@ web
 - 사업장 주소(집 주소)는 사이트에 넣지 않는다.
 - 게임:
   - 픽셀 벨트(Pixel Belt, `com.dohyplate.pixelbelt`): 출시 준비 중. 20개 지역, 300개 그림. 스토어 링크는 출시 뒤에 넣는다.
-  - 퇴근 탈출(가제): 준비 중. 몸이 작아진 직장인이 키보드 길로 된 3D 사무실 장애물 코스를 뚫고 퇴근하는 게임. 이름 한 줄 소개 카드만 둔다. 페이지는 만들지 않는다(2026-11-03 사용자 결정).
+  - 칼퇴 러쉬(Clock-Out Rush)는 키보드 길에서 장애물을 넘는 3D 게임이다. 기존 소개 카드에 Google Play, App Store, 원스토어 링크와 토스 검색 안내를 둔다. 별도 게임 페이지는 만들지 않는다.
 - 개인정보처리방침 본문은 사실 기록이다. 디자인 작업에서 내용을 바꾸지 않는다.
 - Porkbun DNS의 MX·메일 전달 레코드를 지우지 않는다.
 
@@ -52,10 +52,10 @@ web
 ## Evidence on Hand
 
 - 픽셀 벨트 아이콘 `img/logo-c.png`, 최신 게임 화면 3장 `img/play-dressed.webp`·`map-chapter.webp`·`gallery.webp`(2026-11-04 develop에서 찍음).
-- 퇴근 탈출: 로고 `img/clockout-icon.png`, 16판 시험판 화면 `img/clockout-path.webp`(키보드 길, "개발 중 화면"으로 표시)과 달리기 영상 `img/clockout-run.mp4`.
+- 칼퇴 러쉬의 스토어 아이콘 `img/clockout-icon.webp`, 게임 화면 `img/clockout-path.webp`와 달리기 영상 `img/clockout-run.mp4`.
 - 게임 데이터 `art.json`(팔레트, 벨티, 주민 37명, 그림 13개). 사이트 장면은 이 데이터로 그린다.
 - pixel-belt 저장소 `store/thumbnail.png`(1932×828 가로 배너), `store/screenshot-4.png`, `screenshots/`(게임 화면 PNG, `npm run shot`으로 다시 찍음).
-- 없는 것: 스토어 링크, 다운로드 수, 평점, 리뷰, 언론 기사, 수상. 지어내지 않는다.
+- 없는 것: 다운로드 수, 평점, 리뷰, 언론 기사, 수상. 지어내지 않는다.
 
 ## Product Principles
 

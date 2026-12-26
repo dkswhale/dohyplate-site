@@ -20,8 +20,8 @@ T = {
  '픽셀 벨트': 'Pixel Belt',
  '벨트로 색을 지우는 픽셀 퍼즐': 'A pixel puzzle with a conveyor belt',
  '출시 준비 중': 'Coming soon',
- '퇴근 탈출': 'Clock-Out Escape',
- '개발 중': 'In development',
+ '칼퇴 러쉬': 'Clock-Out Rush',
+ '출시': 'Out now',
  '20개 지역': '20 regions',
  '300개 그림': '300 pictures',
  '토스 · App&nbsp;Store · Google&nbsp;Play · 원스토어': 'Toss · App&nbsp;Store · Google&nbsp;Play · ONE&nbsp;store',
@@ -29,7 +29,7 @@ T = {
  '지도 화면: 그림을 완성하면 섬에 색이 돌아와요': 'Map screen: each picture you complete brings color back to the island',
  '플레이 화면: 벨트를 도는 캐릭터가 같은 색 큐브를 지워요': 'Play screen: characters on the belt clear cubes of their color',
  '도감 화면: 모은 그림을 지역별로 봐요': 'Album screen: your pictures, sorted by region',
- '가제': 'Working title',
+ '원스토어': 'ONE store',
  '고객 문의': 'Support',
  '상호': 'Company',
  '도이플레이트 (DOHYPLATE)': 'DOHYPLATE (도이플레이트)',
@@ -59,11 +59,13 @@ T = {
  '안내': 'Information',
  '개인정보처리방침과 결제·환불 안내를 확인할 수 있어요.': 'Read the privacy policy and the payment and refund information.',
  '개인정보처리방침': 'Privacy Policy',
- '퇴근 탈출 개발 중 화면: 노을 진 빌딩 사이로 키보드 길이 길게 이어져요': 'Clock-Out Escape, in development: a long keyboard path runs between buildings at sunset',
- '개발 중 화면': 'In development',
+ '직장인이 키보드의 틈을 건너 다음 키로 뛰어가요': 'An office worker jumps across the gap between two keys.',
+ '사무실 구간': 'Office stage',
  '모바일 게임 스튜디오': 'Mobile game studio',
- '퇴근 탈출 개발 중 화면: 직장인이 노을 진 키보드 길을 달려요': 'Clock-Out Escape, in development: an office worker runs along a keyboard path at sunset',
- '사무실 장애물 코스 3D 게임': 'A 3D office obstacle course',
+ '칼퇴 러쉬에서 직장인이 키보드 위 장애물을 뛰어넘어요': 'An office worker jumps over obstacles on a keyboard in Clock-Out Rush.',
+ '사무실부터 퇴근길까지 · 30개 구간': '30 stages from office to home',
+ '키보드 길을 달리고 장애물을 넘어 집까지 가는 3D 게임이에요.': 'Run along a keyboard and jump over obstacles to get home in this 3D platformer.',
+ '토스 앱에서는 ‘칼퇴 러쉬’를 검색해요.': 'In the Toss app, search for “칼퇴 러쉬”.',
  '결제·환불은 ': 'For payments and refunds, see ',
  '를 봐 주세요.': '.',
 }
@@ -89,7 +91,7 @@ def make(src, dst, ko_path):
         out = T.get(t, t)
         return f'>{out}<' if m.group(1) is not None else f'="{out}"'
     s = re.sub(r'>([^<>]*[가-힣][^<>]*)<|="([^"]*[가-힣][^"]*)"', sub, s)
-    left = [t for t in re.findall(r'>([^<>]*[가-힣][^<>]*)<|="([^"]*[가-힣][^"]*)"', s) for t in t if t and t not in ('한국어', 'DOHYPLATE (도이플레이트)')]
+    left = [t for t in re.findall(r'>([^<>]*[가-힣][^<>]*)<|="([^"]*[가-힣][^"]*)"', s) for t in t if t and t not in ('한국어', 'DOHYPLATE (도이플레이트)', T['토스 앱에서는 ‘칼퇴 러쉬’를 검색해요.'])]
     if left: sys.exit(f'{src}: 번역 없음 {left}')
     open(dst, 'w', encoding='utf-8').write(s)
 make('index.html', 'en/index.html', '/')

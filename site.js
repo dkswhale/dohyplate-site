@@ -27,7 +27,7 @@
 
 // 픽셀 벨트 장면. 그림·주민·벨티·팔레트는 게임 데이터(art.json)를 쓰고, 큐브·캐릭터 그리는 법은 게임 코드(src/ui/render.ts, sprites.ts)를 옮겼다.
 // [data-scene]: 벨트가 그림판을 돌고 주민이 같은 색 큐브를 지우는 장면. [data-parade]: 주민 행렬 띠. [data-residents]: 주민 목록.
-// 움직임 줄이기면 자동 재생 영상(퇴근 탈출 달리기)을 첫 장면에 멈춘다
+// 움직임 줄이기면 자동 재생 영상(칼퇴 러쉬 달리기)을 첫 장면에 멈춘다
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
 
 (async () => {

@@ -25,6 +25,57 @@
   els.forEach(e => io.observe(e));
 })();
 
+// 기기의 기본 스토어를 먼저 놓는다. 다른 경로도 항상 연다.
+const english = document.documentElement.lang === 'en';
+document.querySelectorAll('[data-install]').forEach(el => {
+  if (/Android/i.test(navigator.userAgent)) {
+    const play = el.querySelector('[data-store="android"]');
+    el.querySelector('.primary').classList.remove('primary');
+    play.classList.add('primary');
+    el.prepend(play);
+  }
+  const guide = document.getElementById('toss');
+  const toggle = el.querySelector('[data-toss]');
+  const copy = guide.querySelector('button');
+  const more = document.createElement('button');
+  more.type = 'button';
+  more.className = 'btn more-stores';
+  more.textContent = english ? 'Other ways' : '다른 방법';
+  el.querySelector('.primary').after(more);
+  function expand(open) {
+    more.setAttribute('aria-expanded', String(open));
+    if (!open) {
+      guide.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  }
+  more.addEventListener('click', () => expand(more.getAttribute('aria-expanded') === 'false'));
+  expand(location.hash === '#toss');
+  guide.hidden = location.hash !== '#toss';
+  toggle.setAttribute('aria-expanded', String(!guide.hidden));
+  toggle.setAttribute('aria-controls', 'toss');
+  toggle.addEventListener('click', e => {
+    e.preventDefault();
+    guide.hidden = !guide.hidden;
+    toggle.setAttribute('aria-expanded', String(!guide.hidden));
+  });
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    const name = guide.querySelector('strong');
+    const status = guide.querySelector('[role="status"]');
+    try {
+      await navigator.clipboard.writeText(name.textContent);
+      status.textContent = english ? 'Copied' : '복사했어요';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(name);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      status.textContent = english ? 'Copy the selected name' : '선택한 이름을 복사해 주세요';
+    }
+  });
+});
+
 // 픽셀 벨트 장면. 그림·주민·벨티·팔레트는 게임 데이터(art.json)를 쓰고, 큐브·캐릭터 그리는 법은 게임 코드(src/ui/render.ts, sprites.ts)를 옮겼다.
 // [data-scene]: 벨트가 그림판을 돌고 주민이 같은 색 큐브를 지우는 장면. [data-parade]: 주민 행렬 띠. [data-residents]: 주민 목록.
 // 움직임 줄이기면 자동 재생 영상(칼퇴 러쉬 달리기)을 첫 장면에 멈춘다
@@ -33,7 +84,8 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelect
 (async () => {
   const hosts = document.querySelectorAll('[data-scene], [data-parade], [data-residents]');
   if (!hosts.length) return;
-  const art = await fetch('/art.json').then(r => r.json());
+  const art = await fetch('/art.json').then(r => r.json()).catch(() => null);
+  if (!art) return;
   const P = art.palette;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const BODY = ['R', 'O', 'Y', 'G', 'B', 'L', 'P', 'M', 'K'];
@@ -80,7 +132,7 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelect
       const img = new Image();
       img.src = sprite(r.art, BODY[i % BODY.length]).toDataURL();
       img.alt = '';
-      li.append(img, r.name);
+      li.append(img, english ? r.en : r.name);
       el.append(li);
     });
   });
@@ -96,6 +148,193 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelect
     ctx.beginPath(); ctx.roundRect(x + w * 0.08, y + w * 0.78, w * 0.84, w * 0.16, w * 0.08);
     ctx.fillStyle = 'rgba(0,0,0,0.14)'; ctx.fill();
     ctx.globalAlpha = 1;
+  }
+
+  const trial = document.querySelector('[data-trial]');
+  if (trial) {
+    const data = await fetch('/puzzles.json').then(r => r.json()).catch(() => null);
+    if (data) tryMoves(trial, data);
+  }
+
+  // 게임에서 내보낸 순서별 명중과 이동을 재생한다. 입력 속도는 결과에 영향을 주지 않는다.
+  function tryMoves(panel, data) {
+    const $ = selector => panel.querySelector(selector);
+    const cv = $('canvas');
+    const ctx = cv.getContext('2d');
+    const options = $('.trial-picks');
+    const change = $('[data-change]');
+    const status = $('.trial-status');
+    const swap = $('[data-switch]');
+    const lang = english ? 'en' : 'ko';
+    const labels = english ? ['Left', 'Middle', 'Right'] : ['왼쪽', '가운데', '오른쪽'];
+    const lane = move => move === 'slot' ? (english ? 'Slot' : '대기 칸') : labels[move];
+    const last = 'last-slot-v1';
+    const title = english ? ['Can you clear past the frame?', 'One free slot. Can you free both?'] : ['창틀 안쪽까지 지울 수 있나요?', '빈칸 하나로 두 칸을 비울 수 있나요?'];
+    const order = [];
+    let game, result, playing, frame, previous = '';
+    $('.trial-poster').hidden = true;
+    cv.hidden = swap.hidden = false;
+    panel.classList.add('ready');
+
+    function draw(time = 0) {
+      const { rows, path } = game;
+      const n = rows.length;
+      const unit = cv.width / (n + 3.8);
+      const size = unit * 0.91;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.imageSmoothingEnabled = false;
+      ctx.beginPath();
+      const edge = unit * 0.75;
+      ctx.roundRect(edge, edge, cv.width - edge * 2, cv.height - edge * 2, unit);
+      ctx.lineWidth = 1.4 * unit;
+      ctx.strokeStyle = '#4f7b96';
+      ctx.stroke();
+      ctx.setLineDash([unit * 0.35, unit * 0.65]);
+      ctx.strokeStyle = '#84adc5';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      const gone = new Set();
+      for (const [tick, r, c] of result?.hits ?? []) if (tick <= time) gone.add(r * n + c);
+      rows.forEach((row, r) => [...row].forEach((color, c) => {
+        if (color !== '.' && !gone.has(r * n + c)) cube(ctx, (1.94 + c) * unit, (1.94 + r) * unit, size, color);
+      }));
+      // 맞힌 순간에 벨트 위치와 큐브를 잇는다. 동작 줄이기에서는 결과만 그린다.
+      if (playing) for (const [tick, r, c, station] of result.hits) {
+        const age = time - tick;
+        if (age < 0 || age >= 1.7) continue;
+        const [x, y] = path[station];
+        ctx.beginPath();
+        ctx.moveTo(x * unit, y * unit);
+        ctx.lineTo((2.4 + c) * unit, (2.4 + r) * unit);
+        ctx.lineWidth = unit * 0.13;
+        ctx.strokeStyle = P[rows[r][c]];
+        ctx.globalAlpha = 1 - age / 1.7;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+      ctx.drawImage(sprite(art.belty, 'N'), 0, 0, 1.4 * unit, 1.4 * unit);
+      result?.rides.forEach(([start, length], i) => {
+        const t = time - start;
+        if (t < 0 || t >= length) return;
+        const k = Math.floor(t);
+        const [x, y] = path[k];
+        const [u, v] = path[(k + 1) % path.length];
+        ctx.drawImage(sprite(data.shooter, order[i].sh.color),
+          (x + (u - x) * (t - k) - 0.7) * unit, (y + (v - y) * (t - k) - 0.7) * unit, unit * 1.4, unit * 1.4);
+      });
+    }
+
+    function stats(r) {
+      return english ? `${r.cleared} cleared · ${r.returned} back` : `${r.cleared}개 지움 · ${r.returned}명 복귀`;
+    }
+
+    function showEnd() {
+      cancelAnimationFrame(frame);
+      playing = false;
+      draw(result.duration);
+      const outcome = result.success ? (english ? 'Solved!' : '성공!') :
+        result.overflow ? (english ? 'No room' : '빈칸이 모자라요') :
+        (english ? 'Try again' : '다시 도전');
+      status.textContent = `${outcome} · ${stats(result)}`;
+      status.classList.toggle('solved', result.success);
+      const slots = english ? `${result.empty}/${game.slots} free` : `빈칸 ${result.empty}/${game.slots}`;
+      cv.ariaLabel = stats(result) + ' · ' + slots;
+      options.textContent = order.map(p => lane(p.move)).join(' → ') + ' · ' + slots;
+      change.textContent = english ? 'Try another order' : '다른 순서로 다시';
+      change.focus({ preventScroll: true });
+    }
+
+    function play() {
+      result = game.results[order.map(p => p.move).join('-')];
+      if (still) return showEnd();
+      playing = true;
+      change.focus({ preventScroll: true });
+      status.textContent = order.map(p => lane(p.move)).join(' → ');
+      options.textContent = '';
+      change.textContent = english ? 'Show result' : '결과 바로 보기';
+      const start = performance.now();
+      const step = now => {
+        const time = Math.max(0, now - start) / 52;
+        if (time >= result.duration) return showEnd();
+        draw(time);
+        frame = requestAnimationFrame(step);
+      };
+      step(start);
+    }
+
+    function pick(focus) {
+      options.replaceChildren();
+      cv.ariaLabel = game === data[last] ? (english ? 'Sailboat, 47 cubes, 1 free slot' : '돛단배, 큐브 47개, 빈칸 하나') :
+        (english ? 'Seagull, brown frame around blue sky' : '갈매기, 하늘색을 둘러싼 갈색 창틀');
+      status.classList.remove('solved');
+      const slots = english ? `${game.empty}/${game.slots} free` : `빈칸 ${game.empty}/${game.slots}`;
+      status.textContent = order.length
+        ? lane(order[0].move) + (english ? ' first · Pick again' : ' → 두 번째를 골라요')
+        : slots + (english ? ' · Pick twice. Repeats OK.' : ' · 같은 줄도 두 번 고를 수 있어요');
+      change.hidden = !order.length;
+      change.textContent = english ? 'Undo' : '선택 취소';
+      $('.trial-previous').textContent = previous;
+      for (const item of game.queue) {
+        const move = item.move;
+        const sh = order[0]?.move === move ? item.next : item.first;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.move = move;
+        b.textContent = lane(move);
+        if (sh) {
+          const img = new Image();
+          img.src = sprite(data.shooter, sh.color).toDataURL();
+          img.alt = '';
+          const details = document.createElement('span');
+          details.textContent = `${sh[lang]} · ${sh.ammo}`;
+          b.append(img, details);
+          b.ariaLabel = `${lane(move)}, ${sh[lang]}, ${english ? 'shots' : '탄'} ${sh.ammo}`;
+          b.onclick = () => {
+            order.push({ move, sh });
+            if (order.length === 2) play();
+            else pick(move);
+          };
+        } else b.disabled = true;
+        options.append(b);
+      }
+      if (focus !== undefined) (options.querySelector(`[data-move="${focus}"]:enabled`) ?? options.querySelector('button:enabled')).focus({ preventScroll: true });
+    }
+
+    change.onclick = () => {
+      if (playing) return showEnd();
+      if (result) previous = (english ? 'Last · ' : '직전 · ') + stats(result);
+      result = null;
+      order.length = 0;
+      draw();
+      pick(0);
+    };
+
+    function loadProblem() {
+      cancelAnimationFrame(frame);
+      const rescue = location.hash === '#' + last;
+      const id = rescue ? last : 'seagull';
+      game = data[id];
+      result = null;
+      playing = false;
+      order.length = 0;
+      previous = '';
+      swap.textContent = rescue ? (english ? 'Seagull →' : '갈매기 →') : (english ? 'Last free slot →' : '마지막 한 칸 →');
+      swap.href = '#' + (rescue ? 'seagull' : last);
+      $('#trial-title').textContent = title[rescue ? 1 : 0];
+      $('.trial-goal').textContent = english ? `Clear ${game.goal}+ and leave all slots empty` : `${game.goal}개 이상 지우고 모든 칸을 비워요`;
+      for (const a of document.querySelectorAll('a[lang][href*="pixel-belt/"]')) a.hash = id;
+      draw();
+      pick();
+      if (location.hash === '#' + id && panel.getBoundingClientRect().bottom > innerHeight) {
+        panel.scrollIntoView({ block: 'nearest' });
+      }
+    }
+    addEventListener('hashchange', () => {
+      if (location.hash === '#toss' || location.hash === '#main') return;
+      loadProblem();
+    });
+    loadProblem();
   }
 
   document.querySelectorAll('[data-scene]').forEach(canvas => scene(canvas, +canvas.dataset.scene || 0));

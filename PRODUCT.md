@@ -37,7 +37,7 @@ web
 - 상호 한글 도이플레이트, 영문 DOHYPLATE. 대표 김도형(Dohyung Kim). 사업자등록번호 794-13-02501. 메일 `ramon@dohyplate.com`.
 - 사업장 주소(집 주소)는 사이트에 넣지 않는다.
 - 게임:
-  - 픽셀 벨트(Pixel Belt, `com.dohyplate.pixelbelt`): 출시 준비 중. 20개 지역, 300개 그림. 스토어 링크는 출시 뒤에 넣는다.
+  - 픽셀 벨트(Pixel Belt, `com.dohyplate.pixelbelt`): 출시. 40개 지역, 600개 그림. App Store·Google Play·원스토어 링크와 토스 검색 방법을 제공한다.
   - 칼퇴 러쉬(Clock-Out Rush)는 키보드 길에서 장애물을 넘는 3D 게임이다. 기존 소개 카드에 Google Play, App Store, 원스토어 링크와 토스 검색 안내를 둔다. 별도 게임 페이지는 만들지 않는다.
 - 개인정보처리방침 본문은 사실 기록이다. 디자인 작업에서 내용을 바꾸지 않는다.
 - Porkbun DNS의 MX·메일 전달 레코드를 지우지 않는다.
@@ -51,11 +51,11 @@ web
 
 ## Evidence on Hand
 
-- 픽셀 벨트 아이콘 `img/logo-c.png`, 최신 게임 화면 3장 `img/play-dressed.webp`·`map-chapter.webp`·`gallery.webp`(2026-11-04 develop에서 찍음).
+- 픽셀 벨트 아이콘 `img/logo-c.png`, 최신 게임 화면 3장 `img/play-dressed.webp`·`map-chapter.webp`·`gallery.webp`(출시판 1.1.0에서 찍음).
 - 칼퇴 러쉬의 스토어 아이콘 `img/clockout-icon.webp`, 게임 화면 `img/clockout-path.webp`와 달리기 영상 `img/clockout-run.mp4`.
-- 게임 데이터 `art.json`(팔레트, 벨티, 주민 37명, 그림 13개). 사이트 장면은 이 데이터로 그린다.
+- 게임 데이터 `art.json`(팔레트, 벨티, 주민 77명, 그림 13개). 사이트 장면은 이 데이터로 그린다.
 - pixel-belt 저장소 `store/thumbnail.png`(1932×828 가로 배너), `store/screenshot-4.png`, `screenshots/`(게임 화면 PNG, `npm run shot`으로 다시 찍음).
-- 없는 것: 다운로드 수, 평점, 리뷰, 언론 기사, 수상. 지어내지 않는다.
+- 다운로드 수, 평점, 리뷰, 언론 기사와 수상을 지어내지 않는다. 토스 앱 안에서 찾을 때는 실제 한국어 이름을 쓴다.
 
 ## Product Principles
 

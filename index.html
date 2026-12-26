@@ -43,7 +43,7 @@
   <div class="worlds reveal stagger">
     <a class="world" data-game="pb" href="/pixel-belt/">
       <div class="w-art pb"><canvas data-scene="0" role="img" aria-label="픽셀 벨트 장면: 벨트를 도는 캐릭터가 같은 색 큐브를 지워요"></canvas></div>
-      <div class="w-label"><b>픽셀 벨트</b><em class="on">출시 준비 중</em></div>
+      <div class="w-label"><b>픽셀 벨트</b><em class="on">지금 플레이</em></div>
     </a>
     <a class="world" data-game="ke" href="#clockout">
       <div class="w-art ke"><video src="/img/clockout-run.mp4" poster="/img/clockout-run.webp" autoplay muted loop playsinline aria-label="칼퇴 러쉬에서 직장인이 키보드 위 장애물을 뛰어넘어요"></video></div>
@@ -56,10 +56,21 @@
 
 <section class="band band-pb" id="games" data-sec="pb" aria-labelledby="pb-h"><div class="wrap band-grid">
   <div class="band-info reveal stagger">
-    <p class="kicker">출시 준비 중</p>
+    <p class="kicker">지금 플레이</p>
     <div class="game-title"><img class="game-icon" src="/img/logo-c.png" alt="" width="84" height="84"><div><h2 id="pb-h">픽셀 벨트</h2><p class="sub">벨트로 색을 지우는 픽셀 퍼즐</p></div></div>
-    <ul class="chips"><li>20개 지역</li><li>300개 그림</li><li>토스 · App&nbsp;Store · Google&nbsp;Play · 원스토어</li></ul>
-    <div class="actions"><a class="btn primary" href="/pixel-belt/">자세히 보기</a></div>
+    <ul class="chips"><li>40개 지역</li><li>600개 그림</li><li>섬 주민 77명</li></ul>
+    <div class="install" data-install>
+      <a class="btn primary" data-store="ios" href="https://apps.apple.com/app/id6832396570">App Store에서 받기</a>
+      <a class="btn" data-store="android" href="https://play.google.com/store/apps/details?id=com.dohyplate.pixelbelt">Google Play에서 받기</a>
+      <a class="btn" data-store="one" href="https://m.onestore.co.kr/v2/ko-kr/app/0001012041">원스토어에서 받기</a>
+      <a class="btn" href="#toss" data-toss>토스에서 찾기</a>
+    </div>
+    <div id="toss" class="toss-search">
+      <p>토스 앱에서 <strong translate="no" lang="ko">픽셀 벨트</strong>를 검색해요.</p>
+      <button type="button" data-copy hidden>이름 복사</button>
+      <span role="status"></span>
+    </div>
+    <a class="try-link" href="/pixel-belt/#seagull">설치 전에 두 번 보내 보기 →</a>
   </div>
   <div class="phones reveal stagger">
     <div class="phone"><img src="/img/map-chapter.webp" alt="지도 화면: 그림을 완성하면 섬에 색이 돌아와요" width="600" height="1299" loading="lazy"></div>

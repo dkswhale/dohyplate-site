@@ -1,6 +1,6 @@
 # dohyplate.com
 
-도이플레이트(DOHYPLATE) 회사 웹사이트. 정적 HTML·CSS만 쓴다. 빌드 도구가 없다.
+도이플레이트(DOHYPLATE) 회사 웹사이트. 정적 HTML·CSS와 자바스크립트를 쓴다. 빌드 도구가 없다.
 계획: pixel-belt 저장소 `docs/plans/2026-11-03-company-website.md`.
 
 ## 페이지
@@ -25,11 +25,12 @@
 |---|---|
 | `style.css` | 모든 페이지의 모양. 게임 화면과 같은 색(살구색 판, 남색 벨트, 노랑 버튼). 규칙은 `DESIGN.md` |
 | `site.js` | 픽셀 벨트 장면, 주민 행렬, 주민 목록을 그린다. 데이터는 `art.json`. 움직임 줄이기면 영상을 멈춘다 |
-| `art.json` | 게임 데이터(팔레트, 벨티, 주민 37명, 장면 그림 13개). `tools/export-art.mts`로 만든다 |
+| `art.json` | 게임 데이터(팔레트, 벨티, 주민 77명, 장면 그림 13개). `tools/export-art.mts`로 만든다 |
+| `puzzles.json` | 게임에서 계산한 갈매기와 마지막 한 칸의 선택, 명중과 결과. `tools/export-art.mts`가 `art.json`과 함께 만든다 |
 | `404.html` | 없는 주소로 오면 GitHub Pages가 보여 주는 페이지(한·영 함께) |
 | `tools/og.html`, `tools/make-images.mjs` | 공유 미리보기 그림(`img/og.jpg`, `img/og-pixel-belt.jpg`), 홈 화면 아이콘, 404 벨티 그림을 만든다. 로컬 서버를 켜고 pixel-belt 저장소에서 `node ../../dohyplate-site/tools/make-images.mjs` |
 | `tools/make-en.py` | 한국어 회사 소개·픽셀 벨트 페이지로 영어 페이지를 만든다. 한국어를 고친 뒤 `python3 tools/make-en.py`. 문의·방침 영어판은 손으로 고친다 |
-| `img/` | 픽셀 벨트 아이콘과 게임 화면 3장(WebP), 칼퇴 러쉬 아이콘·키보드 길 화면·달리기 영상(MP4, 2026-12-26) |
+| `img/` | 픽셀 벨트 아이콘과 게임 화면 3장(WebP), 조개 영상과 정지 화면, 칼퇴 러쉬 아이콘·키보드 길 화면·달리기 영상(MP4, 2026-12-26) |
 | `PRODUCT.md` | 사이트의 사실과 제약(방문자, 회사 정보, 쓰지 않을 것). 디자인 작업 전에 읽는다 |
 | `DESIGN.md` | 디자인 규칙(색, 글꼴, 부품, 그림 다시 만들기) |
 | `_config.yml` | GitHub Pages가 README·PRODUCT·DESIGN·tools를 웹페이지로 내보내지 않게 한다 |
@@ -38,6 +39,14 @@
 
 1. `python3 -m http.server 8000`을 실행한다.
 2. `http://localhost:8000`을 연다.
+
+## 픽셀 벨트가 바뀌면
+
+1. 게임 저장소에서 이 저장소의 경로를 정한다. 예로 `SITE=../../dohyplate-site`를 쓴다.
+2. `node --import tsx "$SITE/tools/export-art.mts" "$SITE/art.json"`을 실행한다.
+3. 게임 저장소에서 `node "$SITE/tools/check-play.mjs"`를 실행한다. 설치한 Chrome으로 한·영 페이지의 설치 경로와 문제 23개 순서를 검사한다.
+4. 이 저장소에서 `python3 tools/make-en.py`로 영어 소개를 다시 만든다. 문의는 두 언어를 직접 고친다.
+5. `/pixel-belt/#last-slot-v1`과 `/en/pixel-belt/#last-slot-v1`을 먼저 공개한다. 공유 기능이 들어간 앱에서 같은 문제를 열 수 있어야 한다.
 
 ## 공개 절차 (GitHub Pages)
 

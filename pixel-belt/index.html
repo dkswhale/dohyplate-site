@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>픽셀 벨트 · 도이플레이트</title>
-<meta name="description" content="벨트에 캐릭터를 태워 보내 픽셀 그림의 큐브를 같은 색끼리 지우는 퍼즐 게임이에요.">
+<meta name="description" content="캐릭터를 두 번 보내서 창틀 안쪽을 지워 보세요. 픽셀 벨트의 600개 그림과 플레이 방법을 확인해요.">
 <link rel="canonical" href="https://dohyplate.com/pixel-belt/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DOHYPLATE">
 <meta property="og:title" content="픽셀 벨트 · 도이플레이트">
-<meta property="og:description" content="벨트에 캐릭터를 태워 보내 픽셀 그림의 큐브를 같은 색끼리 지우는 퍼즐 게임이에요.">
+<meta property="og:description" content="캐릭터를 두 번 보내서 창틀 안쪽을 지워 보세요. 픽셀 벨트의 600개 그림과 플레이 방법을 확인해요.">
 <meta property="og:url" content="https://dohyplate.com/pixel-belt/">
 <meta property="og:image" content="https://dohyplate.com/img/og-pixel-belt.jpg">
 <meta property="og:image:width" content="1200">
@@ -36,16 +36,42 @@
 <main id="main">
 <section class="stage" aria-label="픽셀 벨트 소개">
 <div class="wrap game-hero">
-  <div class="reveal">
+  <div class="game-intro">
     <div class="game-title">
-      <img class="game-icon" src="/img/logo-c.png" alt="픽셀 벨트 아이콘" width="84" height="84">
-      <ul class="chips"><li class="tag">출시 준비 중</li></ul>
+      <img class="game-icon" src="/img/logo-c.png" alt="" width="84" height="84">
+      <div><h1>픽셀 벨트</h1><p class="game-stats">40개 지역 · 600개 그림 · 섬 주민 77명</p></div>
     </div>
-    <h1>픽셀 벨트</h1>
-    <p class="lead" style="font-size:20px;color:#3C4456;margin-top:14px">벨트로 색을 지우는 픽셀 퍼즐</p>
-    <ul class="chips" style="margin-top:22px"><li>20개 지역</li><li>300개 그림</li><li>섬 주민 37명</li><li>토스 · App&nbsp;Store · Google&nbsp;Play · 원스토어</li></ul>
+    <p class="game-rule">벨트에 태우면 바깥쪽의 같은 색부터 지워요. 탄이 남으면 대기 칸으로 돌아와요.</p>
+    <div class="install" data-install>
+      <a class="btn primary" data-store="ios" href="https://apps.apple.com/app/id6832396570">App Store에서 받기</a>
+      <a class="btn" data-store="android" href="https://play.google.com/store/apps/details?id=com.dohyplate.pixelbelt">Google Play에서 받기</a>
+      <a class="btn" data-store="one" href="https://m.onestore.co.kr/v2/ko-kr/app/0001012041">원스토어에서 받기</a>
+      <a class="btn" href="#toss" data-toss>토스에서 찾기</a>
+    </div>
+    <div id="toss" class="toss-search">
+      <p>토스 앱에서 <strong translate="no" lang="ko">픽셀 벨트</strong>를 검색해요.</p>
+      <button type="button" data-copy hidden>이름 복사</button>
+      <span role="status"></span>
+    </div>
   </div>
-  <div class="scene-card reveal"><canvas data-scene="4" role="img" aria-label="픽셀 벨트 장면: 벨트를 도는 캐릭터가 그림판의 같은 색 큐브를 쏴서 지워요"></canvas></div>
+  <section class="trial" aria-labelledby="trial-title" data-trial>
+    <div class="trial-top">
+      <span>두 수 체험</span>
+      <a data-switch href="#last-slot-v1" hidden>마지막 한 칸 →</a>
+    </div>
+    <h2 id="trial-title">창틀 안쪽까지 지울 수 있나요?</h2>
+    <p class="trial-goal"></p>
+    <div class="trial-frame">
+      <canvas role="img" width="600" height="600" hidden></canvas>
+      <img class="trial-poster" src="/img/pixelbelt-play.webp" width="600" height="1299" alt="플레이 화면">
+    </div>
+    <p class="trial-status" role="status"></p>
+    <div class="trial-picks"></div>
+    <div class="trial-footer">
+      <button type="button" data-change hidden></button>
+      <span class="trial-previous"></span>
+    </div>
+  </section>
 </div>
 </section>
 
@@ -59,12 +85,12 @@
     <li><div class="shot"><div class="phone"><video data-src="/img/pixelbelt-play.mp4" poster="/img/pixelbelt-play.webp" muted loop playsinline preload="none" aria-label="픽셀 벨트 플레이 영상: 캐릭터가 벨트를 돌며 같은 색 큐브를 지워요"></video></div></div>
       <div class="txt"><h3>같은 색 큐브를 지워요</h3><p class="muted">캐릭터는 벨트를 돌며 가장 바깥 큐브가 자기 색이면 쏴서 지워요. 그림을 다 지우면 섬에 색이 돌아와요.</p></div></li>
     <li><div class="shot"><div class="phone"><img src="/img/gallery.webp" alt="도감 화면: 모은 그림을 지역별로 봐요" width="600" height="1299" loading="lazy"></div></div>
-      <div class="txt"><h3>그림을 모아요</h3><p class="muted">20개 지역, 300개 그림을 도감에 모아요. 지역마다 얼음 큐브, 열쇠, 터널 같은 새 규칙이 나와요.</p></div></li>
+      <div class="txt"><h3>그림을 모아요</h3><p class="muted">40개 지역, 600개 그림을 도감에 모아요. 지역마다 얼음 큐브, 열쇠, 터널 같은 새 규칙이 나와요.</p></div></li>
   </ol>
 </div></section>
 
 <section class="section" aria-labelledby="res-h" style="padding-top:0"><div class="wrap">
-  <div class="section-head reveal"><div><p class="kicker">섬 주민</p><h2 id="res-h">벨트를 함께 타는 주민 37명</h2></div><p class="muted" style="max-width:26em">그림을 완성하며 만난 주민을 색 조각으로 되살리면, 벨트를 도는 캐릭터의 모습이 돼요.</p></div>
+  <div class="section-head reveal"><div><p class="kicker">섬 주민</p><h2 id="res-h">벨트를 함께 타는 주민 77명</h2></div><p class="muted" style="max-width:26em">그림을 완성하며 만난 주민을 색 조각으로 되살리면, 벨트를 도는 캐릭터의 모습이 돼요.</p></div>
   <ul class="residents reveal" data-residents aria-label="주민 목록"></ul>
 </div></section>
 
@@ -81,7 +107,7 @@
   <nav class="foot-cols" aria-label="바닥글 메뉴">
     <div><p class="foot-h">게임</p><a href="/pixel-belt/">픽셀 벨트</a><a href="/#clockout">칼퇴 러쉬</a></div>
     <div><p class="foot-h">지원</p><a href="/support/">고객 문의</a><a href="/pixel-belt/privacy/">픽셀 벨트 개인정보처리방침</a></div>
-    <div><p class="foot-h">언어</p><a href="/" lang="ko">한국어</a><a href="/en/" lang="en">English</a></div>
+    <div><p class="foot-h">언어</p><a href="/pixel-belt/" lang="ko">한국어</a><a href="/en/pixel-belt/" lang="en">English</a></div>
   </nav>
   <dl class="colophon">
     <dt>상호</dt><dd>도이플레이트 (DOHYPLATE)</dd>

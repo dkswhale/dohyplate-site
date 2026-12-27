@@ -61,8 +61,6 @@ p, ul, ol { margin: 0; }
 .hero .actions { margin-top: 28px; }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; letter-spacing: 0.04em; background: var(--surface); padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; box-shadow: var(--shadow); }
 .eyebrow i { width: 8px; height: 8px; border-radius: 2px; background: var(--yellow); box-shadow: 0 0 0 2px var(--yellow-edge); }
-.scene-card { justify-self: end; width: min(100%, 540px); aspect-ratio: 1; }
-.scene-card canvas { width: 100%; height: 100%; display: block; filter: drop-shadow(0 18px 30px rgba(43, 50, 68, 0.28)); }
 .scene-cap { position: absolute; right: max(20px, env(safe-area-inset-right, 0px)); bottom: 18px; font-size: 13px; font-weight: 600; color: #5d4630; }
 
 /* 회사 첫 화면: 회사 문구 아래 두 게임의 세계를 같은 크기로 */
@@ -161,7 +159,92 @@ p, ul, ol { margin: 0; }
 /* 게임 페이지 */
 .game-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-block: 16px 64px; }
 .game-hero h1 { font-size: clamp(40px, 6vw, 68px); font-weight: 800; letter-spacing: -0.035em; }
-.game-hero .game-title { margin-bottom: 18px; }
+/* 설치와 두 수 체험 */
+.install { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.install .more-stores { display: none; }
+.install .btn { padding: 10px; font-size: 16px; line-height: 1.3; text-align: center; }
+.toss-search { scroll-margin-top: 88px; }
+.toss-search:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; }
+.toss-search strong { user-select: all; }
+.toss-search button, .try-link {
+  min-height: 44px; padding: 0; cursor: pointer; background: none; border: 0;
+  font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; color: var(--ink);
+}
+.try-link { display: inline-flex; align-items: center; justify-self: start; }
+.game-intro { display: grid; gap: 24px; }
+.game-stats { margin-top: 8px; font-size: 16px; font-weight: 650; }
+.game-rule { font-size: clamp(18px, 2vw, 24px); line-height: 1.5; letter-spacing: -0.02em; max-width: 21em; }
+.trial {
+  width: min(100%, 470px); justify-self: center; display: grid; grid-template-columns: minmax(0, 1fr);
+  background: #10273F; color: white; padding: 14px 24px 18px; border-radius: 28px;
+  box-shadow: 0 8px 0 #071D31, 0 20px 30px -12px #10273f66; line-height: 1.4;
+  text-align: center; scroll-margin: 90px 0 20px;
+}
+.trial-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 15px; color: #BDD4E4; }
+.trial-top a, .trial-footer button { color: var(--yellow); padding-block: 11px; min-height: 44px; }
+.trial-top a:not([hidden]) { display: inline-flex; align-items: center; text-decoration: none; }
+.trial :focus-visible { outline-color: var(--yellow); }
+.trial h2 { font-size: clamp(21px, 2.25vw, 30px); }
+.trial-goal { color: #BDD4E4; margin: 6px 0 14px; }
+.trial-frame { width: min(100%, max(212px, 100svh - 454px), 320px); margin: 0 auto; }
+.trial-frame canvas { width: 100%; aspect-ratio: 1; vertical-align: middle; }
+.trial-poster { height: 290px; width: auto; border-radius: 14px; }
+.trial-status { color: #FFF; margin-block: 14px 10px; font-weight: 650; }
+.trial-status.solved { color: var(--yellow); }
+.trial-picks { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; align-items: stretch; font-weight: 600; }
+.trial-picks button {
+  display: grid; place-items: center; gap: 5px; cursor: pointer; font: inherit;
+  color: #fff; border-radius: 14px; background: #284963; border: 1px solid #91BAD1;
+  padding: 8px 2px; font-size: 15px; transition: background 0.12s;
+}
+.trial-picks button:active, .trial-picks button:enabled:hover { background: #3C6482; }
+.trial-picks button[data-move="slot"] { border-color: var(--yellow); color: var(--yellow); }
+.trial-picks button:disabled { opacity: 0.55; cursor: default; }
+.trial-picks img { width: 40px; height: 40px; image-rendering: pixelated; }
+.trial-picks span { font-size: 14px; }
+.trial-footer { display: flex; gap: 6px 14px; flex-wrap: wrap; justify-content: center; align-items: center; color: #BDD4E4; font-size: 14px; }
+.trial-footer button { cursor: pointer; border: none; font: inherit; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; background: none; }
+.trial-footer:has(button:not([hidden])) { margin-top: 8px; }
+.trial-picks:not(:has(button)) + .trial-footer button { background: var(--yellow); color: var(--ink); padding: 12px 20px; border-radius: 14px; font-weight: 750; text-decoration: none; }
+.trial-previous:empty { display: none; }
+@media (max-width: 860px) {
+  .game-intro { gap: 12px; }
+  .game-intro .game-icon { width: 56px; height: 56px; }
+  .game-intro h1 { font-size: 36px; }
+  .game-intro .game-stats { margin-top: 0; font-size: 14px; }
+  .game-rule { font-size: 16px; max-width: none; }
+  .install { gap: 8px; }
+  .install .more-stores { display: inline-flex; cursor: pointer; font: inherit; font-weight: 700; }
+  .more-stores::after { content: '＋'; }
+  .more-stores[aria-expanded="true"]::after { content: '−'; }
+  .more-stores[aria-expanded="false"] ~ a { display: none; }
+  .install .more-stores ~ a[data-toss] { grid-column: 1 / -1; }
+  .install .btn { font-size: 14px; min-height: 44px; padding: 6px 2px; border-radius: 12px; }
+  .trial { padding: 6px 12px 14px; border-radius: 22px; }
+  .trial-frame { width: min(240px, max(144px, 100svh - 560px)); }
+  .trial-top, .trial-status, .trial-goal { font-size: 14px; }
+  .trial-goal { margin: 4px 0 10px; }
+  .trial-status { margin: 10px 0; }
+  .trial-picks { gap: 6px; }
+  .trial-picks button { gap: 3px; padding: 6px 1px; font-size: 14px; }
+  .trial-picks span { font-size: 12px; }
+  .trial-picks img { width: 32px; height: 32px; }
+}
+@media (max-width: 480px) {
+  .head.peach .wrap { height: 56px; }
+  .game-intro .game-icon { width: 46px; height: 46px; }
+  .game-intro h1 { font-size: 31px; }
+  .game-intro .game-title { gap: 12px; }
+  .game-intro .game-stats { font-size: 13px; }
+  .game-intro .game-rule { font-size: 15px; }
+}
+@media (max-height: 680px) and (max-width: 480px) {
+  .game-intro { gap: 8px; }
+  .trial { padding-top: 0; }
+  .trial h2 { font-size: 19px; }
+  .trial-status { margin: 6px 0; }
+}
+
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 0; list-style: none; counter-reset: step; }
 .steps li { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
 .steps .shot { background-color: var(--peach); background-image: radial-gradient(var(--peach-dot) 1.4px, transparent 1.6px); background-size: 18px 18px; padding: 28px 28px 0; display: flex; justify-content: center; }
@@ -209,7 +292,6 @@ tr:last-child th, tr:last-child td { border-bottom: 0; }
   .w-label b { font-size: 19px; }
   .w-label span { flex: none; }
   .hero, .game-hero { grid-template-columns: 1fr; gap: 28px; padding-block: 8px 48px; }
-  .scene-card { justify-self: center; width: min(100%, 460px); }
   .steps { grid-template-columns: 1fr; }
   .contact { grid-template-columns: 1fr; padding: 32px 24px; }
   .section { padding-block: 64px; }
@@ -218,12 +300,13 @@ tr:last-child th, tr:last-child td { border-bottom: 0; }
 @media (max-width: 480px) {
   .nav { gap: 0; font-size: 14px; }
   .nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 8px 7px; }
+  .doc .mail-cell { max-width: 100%; overflow-wrap: anywhere; padding-inline: 10px; gap: 6px; font-size: clamp(16px, 4.7vw, 20px); }
   .nav a[lang] { margin-left: 4px; padding: 5px 10px; }
   .brand { letter-spacing: 0.04em; font-size: 15px; gap: 8px; }
   .phone { width: 27vw; border-width: 4px; border-radius: 18px; }
   .scene-cap { display: none; }
 }
-@media (max-width: 389px) {
+@media (max-width: 392px) {
   .head .brand { min-width: 44px; min-height: 44px; justify-content: center; }
   .head .brand span { display: none; }
 }
@@ -299,6 +382,9 @@ html { scroll-padding-top: 72px; }
 
 /* 픽셀 벨트 페이지 첫 화면도 화면 높이를 채운다(메인과 같은 리듬) */
 .stage .game-hero { min-height: calc(100svh - 72px); padding-block: 24px 56px; }
+@media (max-width: 860px) {
+  .stage .game-hero { min-height: auto; padding-block: 4px 32px; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+}
 
 /* 바닥글: 로고와 한 줄, 메뉴 3단(게임·지원·언어), 회사 정보. 레퍼런스 7곳 모두 로고·메뉴가 있다 */
 .foot .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); row-gap: 28px; }

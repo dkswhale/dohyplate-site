@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pixel Belt · DOHYPLATE</title>
-<meta name="description" content="Send characters onto a conveyor belt and clear the cubes of a pixel picture, one color at a time.">
+<meta name="description" content="Try two moves to open the frame and clear cubes inside. Explore 600 pictures in Pixel Belt.">
 <link rel="canonical" href="https://dohyplate.com/en/pixel-belt/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DOHYPLATE">
 <meta property="og:title" content="Pixel Belt · DOHYPLATE">
-<meta property="og:description" content="Send characters onto a conveyor belt and clear the cubes of a pixel picture, one color at a time.">
+<meta property="og:description" content="Try two moves to open the frame and clear cubes inside. Explore 600 pictures in Pixel Belt.">
 <meta property="og:url" content="https://dohyplate.com/en/pixel-belt/">
 <meta property="og:image" content="https://dohyplate.com/img/og-pixel-belt.jpg">
 <meta property="og:image:width" content="1200">
@@ -36,16 +36,42 @@
 <main id="main">
 <section class="stage" aria-label="About Pixel Belt">
 <div class="wrap game-hero">
-  <div class="reveal">
+  <div class="game-intro">
     <div class="game-title">
-      <img class="game-icon" src="/img/logo-c.png" alt="Pixel Belt icon" width="84" height="84">
-      <ul class="chips"><li class="tag">Coming soon</li></ul>
+      <img class="game-icon" src="/img/logo-c.png" alt="" width="84" height="84">
+      <div><h1>Pixel Belt</h1><p class="game-stats">40 regions · 600 pictures · 77 islanders</p></div>
     </div>
-    <h1>Pixel Belt</h1>
-    <p class="lead" style="font-size:20px;color:#3C4456;margin-top:14px">A pixel puzzle with a conveyor belt</p>
-    <ul class="chips" style="margin-top:22px"><li>20 regions</li><li>300 pictures</li><li>37 islanders</li><li>Toss · App&nbsp;Store · Google&nbsp;Play · ONE&nbsp;store</li></ul>
+    <p class="game-rule">Riders clear matching cubes from the outside in. Anyone with shots left comes back to a slot.</p>
+    <div class="install" data-install>
+      <a class="btn primary" data-store="ios" href="https://apps.apple.com/app/id6832396570">Get on the App Store</a>
+      <a class="btn" data-store="android" href="https://play.google.com/store/apps/details?id=com.dohyplate.pixelbelt">Get on Google Play</a>
+      <a class="btn" data-store="one" href="https://m.onestore.co.kr/v2/ko-kr/app/0001012041">Get on ONE store</a>
+      <a class="btn" href="#toss" data-toss>Find in Toss</a>
+    </div>
+    <div id="toss" class="toss-search">
+      <p>In Toss, search for <strong translate="no" lang="ko">픽셀 벨트</strong>.</p>
+      <button type="button" data-copy hidden>Copy name</button>
+      <span role="status"></span>
+    </div>
   </div>
-  <div class="scene-card reveal"><canvas data-scene="4" role="img" aria-label="Pixel Belt scene: characters on the belt shoot and clear cubes of their color"></canvas></div>
+  <section class="trial" aria-labelledby="trial-title" data-trial>
+    <div class="trial-top">
+      <span>Try two moves</span>
+      <a data-switch href="#last-slot-v1" hidden>Last free slot →</a>
+    </div>
+    <h2 id="trial-title">Can you clear past the frame?</h2>
+    <p class="trial-goal"></p>
+    <div class="trial-frame">
+      <canvas role="img" width="600" height="600" hidden></canvas>
+      <img class="trial-poster" src="/img/pixelbelt-play.webp" width="600" height="1299" alt="Pixel Belt gameplay">
+    </div>
+    <p class="trial-status" role="status"></p>
+    <div class="trial-picks"></div>
+    <div class="trial-footer">
+      <button type="button" data-change hidden></button>
+      <span class="trial-previous"></span>
+    </div>
+  </section>
 </div>
 </section>
 
@@ -59,12 +85,12 @@
     <li><div class="shot"><div class="phone"><video data-src="/img/pixelbelt-play.mp4" poster="/img/pixelbelt-play.webp" muted loop playsinline preload="none" aria-label="Pixel Belt gameplay: characters move along the belt and clear cubes of their color"></video></div></div>
       <div class="txt"><h3>Clear matching cubes</h3><p class="muted">The character moves along the belt. When the outermost cube has its color, it shoots and clears that cube. Clear the picture to bring color back to the island.</p></div></li>
     <li><div class="shot"><div class="phone"><img src="/img/gallery.webp" alt="Album screen: your pictures, sorted by region" width="600" height="1299" loading="lazy"></div></div>
-      <div class="txt"><h3>Collect pictures</h3><p class="muted">Collect 300 pictures from 20 regions in your album. Each region adds a new rule, such as ice cubes, keys, and tunnels.</p></div></li>
+      <div class="txt"><h3>Collect pictures</h3><p class="muted">Collect 600 pictures from 40 regions in your album. Each region adds a new rule, such as ice cubes, keys, and tunnels.</p></div></li>
   </ol>
 </div></section>
 
 <section class="section" aria-labelledby="res-h" style="padding-top:0"><div class="wrap">
-  <div class="section-head reveal"><div><p class="kicker">Islanders</p><h2 id="res-h">37 islanders ride the belt</h2></div><p class="muted" style="max-width:26em">You meet islanders as you complete pictures. Bring them back with color shards, and your characters on the belt take their look.</p></div>
+  <div class="section-head reveal"><div><p class="kicker">Islanders</p><h2 id="res-h">77 islanders ride the belt</h2></div><p class="muted" style="max-width:26em">You meet islanders as you complete pictures. Bring them back with color shards, and your characters on the belt take their look.</p></div>
   <ul class="residents reveal" data-residents aria-label="Islanders"></ul>
 </div></section>
 
@@ -81,7 +107,7 @@
   <nav class="foot-cols" aria-label="Footer menu">
     <div><p class="foot-h">Games</p><a href="/en/pixel-belt/">Pixel Belt</a><a href="/en/#clockout">Clock-Out Rush</a></div>
     <div><p class="foot-h">Help</p><a href="/en/support/">Support</a><a href="/en/pixel-belt/privacy/">Pixel Belt Privacy Policy</a></div>
-    <div><p class="foot-h">Language</p><a href="/" lang="ko">한국어</a><a href="/en/" lang="en">English</a></div>
+    <div><p class="foot-h">Language</p><a href="/pixel-belt/" lang="ko">한국어</a><a href="/en/pixel-belt/" lang="en">English</a></div>
   </nav>
   <dl class="colophon">
     <dt>Company</dt><dd>DOHYPLATE (도이플레이트)</dd>

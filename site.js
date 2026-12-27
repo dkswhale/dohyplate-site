@@ -84,6 +84,18 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelect
 (async () => {
   const hosts = document.querySelectorAll('[data-scene], [data-parade], [data-residents]');
   if (!hosts.length) return;
+  const trial = document.querySelector('[data-trial]');
+  const last = 'last-slot-v1';
+  let id = 'seagull';
+  if (trial) {
+    function syncLanguageLink() {
+      if (location.hash === '#toss' || location.hash === '#main') return;
+      id = location.hash === '#' + last ? last : 'seagull';
+      for (const a of document.querySelectorAll('a[lang][href*="pixel-belt/"]')) a.hash = id;
+    }
+    syncLanguageLink();
+    addEventListener('hashchange', syncLanguageLink);
+  }
   const art = await fetch('/art.json').then(r => r.json()).catch(() => null);
   if (!art) return;
   const P = art.palette;
@@ -150,7 +162,6 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelect
     ctx.globalAlpha = 1;
   }
 
-  const trial = document.querySelector('[data-trial]');
   if (trial) {
     const data = await fetch('/puzzles.json').then(r => r.json()).catch(() => null);
     if (data) tryMoves(trial, data);
@@ -168,7 +179,6 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelect
     const lang = english ? 'en' : 'ko';
     const labels = english ? ['Left', 'Middle', 'Right'] : ['왼쪽', '가운데', '오른쪽'];
     const lane = move => move === 'slot' ? (english ? 'Slot' : '대기 칸') : labels[move];
-    const last = 'last-slot-v1';
     const title = english ? ['Can you clear past the frame?', 'One free slot. Can you free both?'] : ['창틀 안쪽까지 지울 수 있나요?', '빈칸 하나로 두 칸을 비울 수 있나요?'];
     const order = [];
     let game, result, playing, frame, previous = '';
@@ -242,14 +252,13 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelect
       cv.ariaLabel = stats(result) + ' · ' + slots;
       options.textContent = order.map(p => lane(p.move)).join(' → ') + ' · ' + slots;
       change.textContent = english ? 'Try another order' : '다른 순서로 다시';
-      change.focus({ preventScroll: true });
     }
 
     function play() {
       result = game.results[order.map(p => p.move).join('-')];
+      change.focus({ preventScroll: true });
       if (still) return showEnd();
       playing = true;
-      change.focus({ preventScroll: true });
       status.textContent = order.map(p => lane(p.move)).join(' → ');
       options.textContent = '';
       change.textContent = english ? 'Show result' : '결과 바로 보기';
@@ -265,7 +274,9 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelect
 
     function pick(focus) {
       options.replaceChildren();
-      cv.ariaLabel = game === data[last] ? (english ? 'Sailboat, 47 cubes, 1 free slot' : '돛단배, 큐브 47개, 빈칸 하나') :
+      cv.ariaLabel = game === data[last] ? (english
+        ? 'Sailboat, 47 cubes, 1 free slot. Brown mast, red sail to its right. Two dark red cubes above the red hull. Blue waves with sky blue patches along the bottom.'
+        : '돛단배, 큐브 47개, 빈칸 하나. 갈색 돛대 오른쪽에 빨강 돛, 빨강 선체 위에 진빨강 두 칸, 맨 아래 두 줄은 하늘색이 섞인 파랑 물결.') :
         (english ? 'Seagull, brown frame around blue sky' : '갈매기, 하늘색을 둘러싼 갈색 창틀');
       status.classList.remove('solved');
       const slots = english ? `${game.empty}/${game.slots} free` : `빈칸 ${game.empty}/${game.slots}`;
@@ -312,8 +323,7 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelect
 
     function loadProblem() {
       cancelAnimationFrame(frame);
-      const rescue = location.hash === '#' + last;
-      const id = rescue ? last : 'seagull';
+      const rescue = id === last;
       game = data[id];
       result = null;
       playing = false;
@@ -323,7 +333,6 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelect
       swap.href = '#' + (rescue ? 'seagull' : last);
       $('#trial-title').textContent = title[rescue ? 1 : 0];
       $('.trial-goal').textContent = english ? `Clear ${game.goal}+ and leave all slots empty` : `${game.goal}개 이상 지우고 모든 칸을 비워요`;
-      for (const a of document.querySelectorAll('a[lang][href*="pixel-belt/"]')) a.hash = id;
       draw();
       pick();
       if (location.hash === '#' + id && panel.getBoundingClientRect().bottom > innerHeight) {

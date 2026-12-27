@@ -49,6 +49,7 @@ try {
         await click('[data-switch]');
         await p.waitForSelector('[data-move="slot"]');
         assert((await p.locator('.nav a[lang]').getAttribute('href')).endsWith('#last-slot-v1'));
+        assert.match(await p.locator('[data-trial] canvas').getAttribute('aria-label'), path === '/' ? /갈색.*빨강.*파랑/ : /brown.*red.*blue/i);
       }
       for (const [pair, expected] of Object.entries(data[key].results)) {
         for (const move of pair.split('-')) await click(`[data-move="${move}"]`);
@@ -61,6 +62,16 @@ try {
     await click('.nav a[lang]');
     await p.waitForSelector('[data-move="slot"]');
     assert.equal(new URL(p.url()).hash, '#last-slot-v1');
+    await p.route('**/art.json', route => route.abort(), { times: 1 });
+    await p.reload();
+    assert((await p.locator('.nav a[lang]').getAttribute('href')).endsWith('#last-slot-v1'));
+    await p.emulateMedia({ reducedMotion: 'no-preference' });
+    await p.reload();
+    await click('[data-move="slot"]');
+    await click('[data-move="0"]');
+    await p.locator('.nav a[lang]').focus();
+    await p.waitForSelector('.trial-status.solved');
+    assert(await p.locator('.nav a[lang]').evaluate(a => document.activeElement === a));
     await p.close();
     console.log(`${device} ${path} · 설치 경로와 23개 순서 통과`);
   }

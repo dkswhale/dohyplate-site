@@ -43,11 +43,11 @@
   <div class="worlds reveal stagger">
     <a class="world" data-game="pb" href="/pixel-belt/">
       <div class="w-art pb"><canvas data-scene="0" role="img" aria-label="픽셀 벨트 장면: 벨트를 도는 캐릭터가 같은 색 큐브를 지워요"></canvas></div>
-      <div class="w-label"><b>픽셀 벨트</b><em class="on">출시 준비 중</em></div>
+      <div class="w-label"><b>픽셀 벨트</b><em class="on">지금 플레이</em></div>
     </a>
     <a class="world" data-game="ke" href="#clockout">
-      <div class="w-art ke"><video src="/img/clockout-run.mp4" poster="/img/clockout-run.webp" autoplay muted loop playsinline aria-label="퇴근 탈출 개발 중 화면: 직장인이 노을 진 키보드 길을 달려요"></video></div>
-      <div class="w-label"><b>퇴근 탈출</b><em>개발 중</em></div>
+      <div class="w-art ke"><video src="/img/clockout-run.mp4" poster="/img/clockout-run.webp" autoplay muted loop playsinline aria-label="칼퇴 러쉬에서 직장인이 키보드 위 장애물을 뛰어넘어요"></video></div>
+      <div class="w-label"><b>칼퇴 러쉬</b><em class="on">출시</em></div>
     </a>
   </div>
 </div>
@@ -56,10 +56,21 @@
 
 <section class="band band-pb" id="games" data-sec="pb" aria-labelledby="pb-h"><div class="wrap band-grid">
   <div class="band-info reveal stagger">
-    <p class="kicker">출시 준비 중</p>
+    <p class="kicker">지금 플레이</p>
     <div class="game-title"><img class="game-icon" src="/img/logo-c.png" alt="" width="84" height="84"><div><h2 id="pb-h">픽셀 벨트</h2><p class="sub">벨트로 색을 지우는 픽셀 퍼즐</p></div></div>
-    <ul class="chips"><li>20개 지역</li><li>300개 그림</li><li>토스 · App&nbsp;Store · Google&nbsp;Play · 원스토어</li></ul>
-    <div class="actions"><a class="btn primary" href="/pixel-belt/">자세히 보기</a></div>
+    <ul class="chips"><li>40개 지역</li><li>600개 그림</li><li>섬 주민 77명</li></ul>
+    <div class="install" data-install>
+      <a class="btn primary" data-store="ios" href="https://apps.apple.com/app/id6832396570">App Store에서 받기</a>
+      <a class="btn" data-store="android" href="https://play.google.com/store/apps/details?id=com.dohyplate.pixelbelt">Google Play에서 받기</a>
+      <a class="btn" data-store="one" href="https://m.onestore.co.kr/v2/ko-kr/app/0001012041">원스토어에서 받기</a>
+      <a class="btn" href="#toss" data-toss>토스에서 찾기</a>
+    </div>
+    <div id="toss" class="toss-search">
+      <p>토스 앱에서 <strong translate="no" lang="ko">픽셀 벨트</strong>를 검색해요.</p>
+      <button type="button" data-copy hidden>이름 복사</button>
+      <span role="status"></span>
+    </div>
+    <a class="try-link" href="/pixel-belt/#seagull">설치 전에 두 번 보내 보기 →</a>
   </div>
   <div class="phones reveal stagger">
     <div class="phone"><img src="/img/map-chapter.webp" alt="지도 화면: 그림을 완성하면 섬에 색이 돌아와요" width="600" height="1299" loading="lazy"></div>
@@ -69,11 +80,16 @@
 </div></section>
 <section class="band band-ke" id="clockout" data-sec="ke" aria-labelledby="ke-h"><div class="wrap band-grid">
   <div class="band-info reveal stagger">
-    <p class="kicker">개발 중</p>
-    <div class="game-title"><img class="game-icon" src="/img/clockout-icon.png" alt="" width="84" height="84"><div><h2 id="ke-h">퇴근 탈출</h2><p class="sub">사무실 장애물 코스 3D 게임</p></div></div>
-    <ul class="chips"><li>가제</li></ul>
+    <p class="kicker">사무실부터 퇴근길까지 · 30개 구간</p>
+    <div class="game-title"><img class="game-icon" src="/img/clockout-icon.webp" alt="" width="84" height="84"><div><h2 id="ke-h">칼퇴 러쉬</h2><p class="sub">키보드 길을 달리고 장애물을 넘어 집까지 가는 3D 게임이에요.</p></div></div>
+    <div class="actions">
+      <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.dohyplate.clockoutescape">Google Play</a>
+      <a class="btn primary" href="https://apps.apple.com/kr/app/id6838133841">App Store</a>
+      <a class="btn primary" href="https://m.onestore.co.kr/v2/ko-kr/app/0001013522">원스토어</a>
+    </div>
+    <p>토스 앱에서는 ‘칼퇴 러쉬’를 검색해요.</p>
   </div>
-  <figure class="ke-shot reveal"><img src="/img/clockout-path.webp" alt="퇴근 탈출 개발 중 화면: 노을 진 빌딩 사이로 키보드 길이 길게 이어져요" width="960" height="902" loading="lazy"><figcaption>개발 중 화면</figcaption></figure>
+  <figure class="ke-shot reveal"><img src="/img/clockout-path.webp" alt="직장인이 키보드의 틈을 건너 다음 키로 뛰어가요" width="720" height="576" loading="lazy"><figcaption>사무실 구간</figcaption></figure>
 </div></section>
 <section class="section" id="contact" aria-labelledby="contact-h"><div class="wrap">
   <div class="contact reveal">
@@ -86,7 +102,7 @@
 <footer class="foot"><div class="wrap">
   <div class="foot-brand"><a class="brand" href="/" aria-label="DOHYPLATE"><svg viewBox="0 0 7 7" aria-hidden="true"><rect width="3" height="3" fill="#f5b700"/><rect x="4" width="3" height="3" fill="currentColor"/><rect y="4" width="3" height="3" fill="currentColor"/><rect x="4" y="4" width="3" height="3" fill="#f5b700"/></svg><span>DOHYPLATE</span></a><p>모바일 게임 스튜디오</p></div>
   <nav class="foot-cols" aria-label="바닥글 메뉴">
-    <div><p class="foot-h">게임</p><a href="/pixel-belt/">픽셀 벨트</a><a href="/#clockout">퇴근 탈출</a></div>
+    <div><p class="foot-h">게임</p><a href="/pixel-belt/">픽셀 벨트</a><a href="/#clockout">칼퇴 러쉬</a></div>
     <div><p class="foot-h">지원</p><a href="/support/">고객 문의</a><a href="/pixel-belt/privacy/">픽셀 벨트 개인정보처리방침</a></div>
     <div><p class="foot-h">언어</p><a href="/" lang="ko">한국어</a><a href="/en/" lang="en">English</a></div>
   </nav>

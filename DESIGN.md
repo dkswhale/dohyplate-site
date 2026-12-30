@@ -8,7 +8,7 @@
 2. 그림은 우리 게임 것만 쓴다. 장면·주민·벨티는 게임 데이터(`art.json`)로 그리고, 화면 사진은 최신 게임에서 찍는다. 다른 회사 그림이나 일반 아이콘을 쓰지 않는다.
 3. 휴대폰에서 먼저 확인한다(폭 360px, 390px).
 4. 문구는 사실만 쓴다. 슬로건·어필 문장을 쓰지 않는다(2026-11-04 사용자 지적). 레퍼런스 중 Dream Games·Snowman은 문구가 없고, Supercell·Draknek은 만든 게임을 말하는 한 줄뿐이다.
-5. 회사 사이트다. 메인은 게임 2개(픽셀 벨트, 퇴근 탈출)를 같은 무게로 보여 준다(2026-11-04 사용자 지적).
+5. 회사 사이트다. 메인은 게임 2개(픽셀 벨트, 칼퇴 러쉬)를 같은 무게로 보여 준다(2026-11-04 사용자 지적).
 
 ## 색 (게임 화면과 같다)
 
@@ -18,7 +18,7 @@
 | `--page` | `#FFF9F2` | 페이지 바탕 |
 | `--belt` | `#2B3244` | 벨트, 주민 행렬 띠, 문의 띠, 휴대폰 테두리 |
 | `--belt-dash` | `#59657F` | 벨트 점선 |
-| `--yellow` | `#FFC93C`, 테두리 `#B07400` | 주 버튼, "출시 준비 중" 칩 |
+| `--yellow` | `#FFC93C`, 테두리 `#B07400` | 설치와 다시 풀기 버튼 |
 | `--ink` | `#191F2C` | 글자 |
 
 밝은 화면만 쓴다. 게임도 밝은 테마만 쓴다.
@@ -30,21 +30,22 @@ Pretendard Variable(jsDelivr 동적 서브셋 CSS). 제목 800, 본문 400. 픽�
 ## 부품
 
 - 장면(`<canvas data-scene="그림 번호">`): `site.js`가 그린다. 벨트가 그림판을 돌고, 주민이 가장 바깥 큐브가 자기 색이면 지운다. 다 지우면 그림을 보여 주고 다음 그림으로 넘어간다. 큐브·캐릭터 그리는 법은 게임의 `src/ui/render.ts`·`sprites.ts`와 같다. 움직임 줄이기면 한 장면에 멈춘다.
-- 주민 행렬(`data-parade`): 첫 화면 아래 벨트 띠. 주민 37명이 지나간다.
-- 주민 목록(`data-residents`): 픽셀 벨트 페이지. 주민 37명과 이름.
+- 주민 행렬(`data-parade`): 첫 화면 아래 벨트 띠. 주민 77명이 지나간다.
+- 주민 목록(`data-residents`): 픽셀 벨트 페이지. 주민 77명과 이름.
+- 두 수 체험(`data-trial`)은 갈매기 또는 공유한 돛단배 문제를 연다. `puzzles.json`이 없어도 설치 경로와 게임 사진은 남는다. 동작 줄이기에서는 결과를 바로 보여 준다.
+- 설치 영역(`data-install`)은 Android에서 Google Play, 나머지 기기에서 App Store를 먼저 보여 준다. 토스에서는 한국어 검색어를 복사한다.
 - 게임 카드: 왼쪽 글, 오른쪽 살구색 영역에 휴대폰 3대(가운데가 위).
 - 스크롤 등장(`.reveal`, 자식이 차례로 나오면 `.reveal.stagger`): 화면에 들어오면 0.7초 동안 아래에서 32px 올라오며 나타난다. `<head>`의 한 줄 스크립트가 `html.js`를 붙였을 때만 숨기므로, 스크립트가 없으면 다 보인다. 움직임 줄이기면 바로 보인다. `transform` 대신 `translate`를 써서 휴대폰 기울기와 겹치지 않는다.
 - 문서 페이지(문의, 개인정보처리방침): `.doc`, `.box`, `.table-scroll`. 본문 글은 바꾸지 않는다.
 
 ## 그림 다시 만들기
 
-- `img/pixelbelt-play.mp4`: pixel-belt 웹 대상 개발 서버에서 1장 4레벨을 연다. Playwright 가상 시계(`page.clock`)로 1/24초씩 진행하며 2배 화면을 찍고, 0.42초마다 대기열을 누른다. 24fps, 폭 600px, H.264 crf 30. 화면 기록(CDP screencast)과 page 영상은 1배 해상도라 쓰지 않는다.
+- `img/pixelbelt-play.mp4`는 출시판 1.1.0의 조개 판을 찍는다. 빠르게를 켠다. 첫 선택은 오른쪽, 왼쪽, 오른쪽 순서다. 가상 시계로 초당 24장씩 마지막 보상까지 찍는다. 폭 600px, H.264, crf 26, 무음으로 만든다.
 - 공유 미리보기·아이콘·404 벨티: `tools/make-images.mjs`(README 참고). 게임 그림이나 회사 문구가 바뀌면 다시 만든다.
 
-- `art.json`: pixel-belt 저장소에서 `npx tsx ../dohyplate-site/tools/export-art.mts ../dohyplate-site/art.json`을 실행한다. 장면 그림 목록은 그 파일의 `PICK`에 있다.
-- `img/clockout-run.mp4`, `img/clockout-run.webp`(정지 화면): 첫 화면 퇴근 탈출 달리기. keyboard-escape 16판 시험판 복사본에서 카메라를 낮추고(높이 1.5, 뒤 2.4), `#app` 최대 폭을 풀어 가로 1100×880으로 그린 뒤, 쉬는 곳 2에서 앞으로 달리게 하고 화면 기록(CDP screencast)으로 약 4초를 찍는다. 앞 표지판 구간을 잘라 3.25초, 960×768 H.264(crf 27)로 만든다. 움직임 줄이기면 `site.js`가 첫 장면에 멈춘다.
-- `img/clockout-path.webp`: keyboard-escape 16판 시험판에서 `window.__3d.spawn(2)`로 쉬는 곳 2에 간 뒤, HUD를 숨기고 캔버스 위쪽 41%(키보드 길과 노을)를 2배 해상도로 찍는다. `img/clockout-icon.png`는 그 저장소 `docs/spike/assets/logo-600.png`다.
-- `img/*.webp`: pixel-belt에서 `SHOT_CHANNEL=chrome npm run shot`을 실행한다. `screenshots/`의 `play-dressed`, `map-chapter`, `gallery`를 폭 600px WebP(품질 80)로 바꾼다: `cwebp -q 80 -resize 600 0 <원본> -o img/<이름>.webp`. 표시 폭 × 화면 배율(최대 196px × 3)보다 크면 된다.
+- `art.json`과 `puzzles.json`: pixel-belt 저장소에서 `npx tsx ../../dohyplate-site/tools/export-art.mts ../../dohyplate-site/art.json`을 실행한다. 장면 그림 목록은 그 파일의 `PICK`에 있다.
+- 칼퇴 러쉬 자료는 keyboard-escape의 `docs/launch/`에 있다. `store/play-icon.png`를 252px WebP로 만든다. `experiments/solo.mp4`는 자막과 게임 외곽을 제외한 가운데 아래 720×576 영역을 쓴다. 3~8초를 480×384, 24fps, H.264 무음으로 내보낸다. 첫 장면과 구간 사진은 원본의 90번과 71번 프레임이다(첫 프레임은 0번).
+- `img/*.webp`는 같은 출시판에서 꾸민 캐릭터로 물고기를 푸는 장면, 항구 마을 지도, 도감을 찍는다. 조개 정지 화면은 영상의 24번 프레임을 쓴다. `cwebp -q 84 -resize 600 1299`로 바꾼다.
 
 ## 개선 기록 (2026-11-04, 회차마다 안 3개 → 검증 → 추천안 적용)
 

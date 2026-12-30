@@ -13,6 +13,8 @@
 | 픽셀 벨트 특정상거래법 표기(일본) | 없음 | 없음 | `/pixel-belt/legal/ja/` | 없음 |
 | 칼퇴 러쉬 개인정보처리방침 | `/clockout/privacy/` | 없음 | 없음 | 없음 |
 | 칼퇴 러쉬 이용약관 | `/clockout/terms/` | 없음 | 없음 | 없음 |
+| 당겨당고 개인정보처리방침 | `/dango/privacy/` | 없음 | 없음 | 없음 |
+| 당겨당고 힌트권과 구매 복원 | `/support/#dango` | `/en/support/#dango` | 없음 | 없음 |
 | Napdex 개인정보처리방침 | `/napdex/privacy/` | `/en/napdex/privacy/` | `/ja/napdex/privacy/` | 없음 |
 | 고객 문의 | `/support/` | `/en/support/` | 없음 | 없음 |
 

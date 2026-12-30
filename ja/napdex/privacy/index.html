@@ -37,7 +37,7 @@
 <main id="main">
 <div class="doc"><div class="wrap">
   <h1>Napdex プライバシーポリシー</h1>
-  <p class="muted">施行日：Napdexの公開日</p>
+  <p class="muted">施行日：2026年12月30日</p>
 
   <p>DOHYPLATE（以下「当社」）は、韓国の「個人情報保護法」第30条に基づき、このポリシーを公開します。このポリシーはアプリ「Napdex」（以下「本アプリ」）に適用されます。</p>
 
@@ -48,6 +48,7 @@
     <li>入力した内容は利用者の端末にのみ保存され、当社には送信されません。</li>
     <li>本アプリは起動時に、イベントの日程とパック情報のファイルを当社のウェブサイト（dohyplate.com）からダウンロードします。その際、利用者の情報や識別子は送信しません。</li>
     <li>利用者が選んだスクリーンショットは、端末内で文字を読み取るためだけに使います。Androidの「ゲームの上に表示」は、利用者がオンにしてボタンを押したときだけ画面を1枚読み取ります。この画像もスクリーンショットと同じように扱います。</li>
+    <li>「一括更新」は、利用者が自分で画面の共有を始めたときだけ使います。共有中は画面を続けて読み取り、利用者が共有を止めると終わります。共有中は、ほかのアプリや通知が画面に映ることがあります。アプリは、ポケモンの詳細画面から読み取った値だけを端末に残します。映像、画面の画像、音声は保存も送信もしません。</li>
     <li>Android版は文字認識にGoogle ML Kitを使います。ML Kitは診断と利用状況の分析に使う端末情報をGoogleに送信します。画像と読み取った文字は送信しません。</li>
   </ul>
   </div>
@@ -57,6 +58,7 @@
     <tr><th>情報</th><th>処理する場所</th><th>目的</th><th>対象</th></tr>
     <tr><td>利用者が入力したポケモン（種類、レベル、せいかく、サブスキル、ニックネーム、タグ、メモ）、チーム、レシピレベル、フィールドボーナスと今週の条件、寝顔図鑑</td><td>利用者の端末</td><td>ボックスの管理と計算</td><td>すべて</td></tr>
     <tr><td>利用者が選んだスクリーンショット</td><td>利用者の端末。ほかのアプリやゲーム上のボタンから受け取った画像は一時ファイルとして置き、読み取ったあとすぐに削除します</td><td>文字を読み取って入力欄を埋めるため</td><td>すべて</td></tr>
+    <tr><td>「一括更新」で共有した画面</td><td>利用者の端末。画面はメモリ上で読み取り、すぐに破棄します。読み取ったポケモンの情報だけを、利用者が保存するか外すまで「仮保存」に残します</td><td>複数のポケモンの情報をまとめて更新するため</td><td>すべて</td></tr>
     <tr><td>端末情報（メーカー、機種、OSのバージョン）、アプリの名前とバージョン、インストールごとの識別子、パフォーマンス情報（処理時間）、機能の設定と入出力のサイズ、機能のバージョン、イベントの種類とエラーコード</td><td>Google ML Kit</td><td>ML Kitの診断と利用状況の分析</td><td>Android</td></tr>
     <tr><td>IPアドレスとアクセス時刻（ファイルのダウンロード時に通信に伴って渡されます）</td><td>ウェブサイトをホスティングするGitHub</td><td>イベントの日程とパック情報のファイルの配信。当社はこの記録を受け取ったり見たりしません</td><td>すべて</td></tr>
     <tr><td>お問い合わせメールのアドレスと内容（利用者がメールを送った場合のみ）</td><td>当社のメールボックス</td><td>お問い合わせの確認と回答</td><td>すべて</td></tr>
@@ -76,14 +78,14 @@
   <p>当社は利用者の個人情報を第三者に提供しません。Android版のML Kitは、第1項の情報をGoogle LLCに直接送信します。</p>
 
   <h2>4. 国外への移転</h2>
-  <p>Android版でスクリーンショット入力を使うと、ML Kitが次の情報を国外に送信することがあります。</p>
+  <p>Android版でスクリーンショット入力、「ゲームの上に表示」、「一括更新」を使うと、ML Kitが次の情報を国外に送信することがあります。</p>
   <div class="table-scroll"><table>
     <tr><th>受領者</th><td>Google LLC（米国）。連絡先：<a href="https://support.google.com/policies">support.google.com/policies</a></td></tr>
     <tr><th>項目</th><td>第1項のGoogle ML Kitの項目</td></tr>
     <tr><th>時期と方法</th><td>ML Kitの動作時に、暗号化された通信（HTTPS）で送信</td></tr>
     <tr><th>目的</th><td>ML Kitの診断と利用状況の分析</td></tr>
     <tr><th>保有期間</th><td><a href="https://policies.google.com/privacy">Googleのプライバシーポリシー</a>に従います</td></tr>
-    <tr><th>拒否する方法</th><td>スクリーンショット入力を使わず、手動で入力してください。ほかの機能はそのまま使えます。</td></tr>
+    <tr><th>拒否する方法</th><td>この3つの機能を使わず、手動で入力してください。ほかの機能はそのまま使えます。</td></tr>
   </table></div>
   <p>詳しい項目は<a href="https://developers.google.com/ml-kit/android-data-disclosure">Google ML Kitのデータ開示に関する文書</a>をご覧ください。</p>
 
@@ -124,14 +126,14 @@
   <h2>12. ポリシーの変更</h2>
   <p>当社は、このポリシーを変更する場合、施行の7日前にこのページでお知らせします。利用者の権利に重要な変更は30日前にお知らせします。この翻訳と<a href="/napdex/privacy/" lang="ko">韓国語版</a>の内容が異なる場合は、韓国語版が優先されます。</p>
 
-  <p class="muted small">施行日：Napdexの公開日</p>
+  <p class="muted small">施行日：2026年12月30日</p>
 </div></div>
 </main>
 
 <footer class="foot" lang="en"><div class="wrap">
   <div class="foot-brand"><a class="brand" href="/en/" aria-label="DOHYPLATE"><svg viewBox="0 0 7 7" aria-hidden="true"><rect width="3" height="3" fill="#f5b700"/><rect x="4" width="3" height="3" fill="currentColor"/><rect y="4" width="3" height="3" fill="currentColor"/><rect x="4" y="4" width="3" height="3" fill="#f5b700"/></svg><span>DOHYPLATE</span></a><p>Mobile game studio</p></div>
   <nav class="foot-cols" aria-label="Footer menu">
-    <div><p class="foot-h">Games</p><a href="/en/pixel-belt/">Pixel Belt</a><a href="/en/#clockout">Clock-Out Escape</a></div>
+    <div><p class="foot-h">Games</p><a href="/en/pixel-belt/">Pixel Belt</a><a href="/en/#clockout">Clock-Out Rush</a></div>
     <div><p class="foot-h">Help</p><a href="/en/support/">Support</a><a href="/ja/pixel-belt/privacy/" lang="ja">ピクセルベルト プライバシーポリシー</a><a href="/pixel-belt/legal/ja/" lang="ja">特定商取引法に基づく表記</a></div>
     <div><p class="foot-h">Language</p><a href="/" lang="ko">한국어</a><a href="/en/" lang="en">English</a></div>
   </nav>

@@ -32,6 +32,7 @@
 | `tools/og.html`, `tools/make-images.mjs` | 공유 미리보기 그림(`img/og.jpg`, `img/og-pixel-belt.jpg`), 홈 화면 아이콘, 404 벨티 그림을 만든다. 로컬 서버를 켜고 pixel-belt 저장소에서 `node ../../dohyplate-site/tools/make-images.mjs` |
 | `tools/make-en.py` | 한국어 회사 소개·픽셀 벨트 페이지로 영어 페이지를 만든다. 한국어를 고친 뒤 `python3 tools/make-en.py`. 문의·방침 영어판은 손으로 고친다 |
 | `img/` | 픽셀 벨트 아이콘과 게임 화면 3장(WebP), 조개 영상과 정지 화면, 칼퇴 러쉬 아이콘·키보드 길 화면·달리기 영상(MP4, 2026-12-26) |
+| `napdex/play-demo.mp4` | Google Play의 Napdex 화면 읽기 신고에 낸 영상(2026-12-30). 심사자가 이 주소로 본다. 다른 페이지에서 링크하지 않는다. 지우거나 옮기지 않는다 |
 | `PRODUCT.md` | 사이트의 사실과 제약(방문자, 회사 정보, 쓰지 않을 것). 디자인 작업 전에 읽는다 |
 | `DESIGN.md` | 디자인 규칙(색, 글꼴, 부품, 그림 다시 만들기) |
 | `_config.yml` | GitHub Pages가 README·PRODUCT·DESIGN·tools를 웹페이지로 내보내지 않게 한다 |
